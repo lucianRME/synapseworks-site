@@ -10,7 +10,10 @@
   const expand = document.getElementById('expand-all');
   const collapse = document.getElementById('collapse-all');
   const normalize = (text) => text.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  const searchable = new Map(items.map((item) => [item, normalize(item.querySelector('summary').textContent + ' ' + item.querySelector('.answer p').textContent)]));
+  const searchable = new Map(items.map((item) => {
+    const content = [...item.querySelectorAll('summary, .answer p')].map((part) => part.textContent);
+    return [item, normalize(content.join(' '))];
+  }));
   let activeCategory = 'all';
 
   function visibleItems() {
