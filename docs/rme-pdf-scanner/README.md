@@ -15,7 +15,7 @@ RME: Private PDF Scanner is an open-source, privacy-first Android document scann
 ## At a glance
 
 - Android application with a minimum supported Android API level of 26.
-- Capture up to 20 pages in an interactive scan with Google ML Kit Document Scanner; ordinary file import and migration can preserve longer documents within RME's safety limits.
+- Use the built-in camera for documents, batches, book spreads or ID cards. The optional Google scanner captures up to 20 pages per scan; ordinary file import and migration can preserve longer documents within RME's safety limits.
 - Import multiple JPEG, PNG, WebP, or PDF files through Android's system picker; receive supported files through Android sharing.
 - Save documents in a local on-device library with folders and subfolders, full-library title and OCR search, sorting, and page editing.
 - Merge saved documents or extract selected pages into a new document.

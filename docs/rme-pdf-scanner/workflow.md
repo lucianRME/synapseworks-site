@@ -4,11 +4,18 @@ RME: Private PDF Scanner processes documents locally and leaves external file ch
 
 ## Bring pages into RME
 
+Choose **Scan** for the built-in camera. RME asks for camera permission when you choose direct capture. Use Book for a spread, ID for a two-sided card, or batch capture for several pages. You can import files if you decline camera access.
+
+**Optional Google auto scan in Tools**
+
 - Capture pages through Google ML Kit Document Scanner. The scanner owns the camera interaction; RME does not request camera permission directly.
+
+**Import existing files**
+
 - Import one or more JPEG, PNG, WebP, or PDF files through Android's picker, including files selected through the guided scanner-migration workflow.
 - Receive supported images or PDFs from another app through Android sharing.
 
-Interactive paper capture supports up to 20 pages; ordinary file import and migration can preserve longer documents within RME's safety limits. You can review, reorder, rotate, remove, add, and filter pages before saving or export. PDF import uses temporary app-private copies and rendered pages during preparation.
+The optional Google scanner supports up to 20 pages per scan; ordinary file import and migration can preserve longer documents within RME's safety limits. You can review, reorder, rotate, remove, add, and filter pages before saving or export. PDF import uses temporary app-private copies and rendered pages during preparation.
 
 ## Save and organize locally
 

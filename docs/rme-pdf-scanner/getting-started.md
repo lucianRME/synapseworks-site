@@ -4,8 +4,8 @@
 
 ## Start a document
 
-1. Scan paper with the Google ML Kit scanner, choose images or PDFs with Android's file picker, or share supported files into RME from another app.
-2. Review pages, reorder or rotate them, remove pages you do not need, and apply a document filter if useful. Interactive paper capture supports up to 20 pages; ordinary file import and migration can preserve longer documents within RME's safety limits.
+1. Choose **Scan** and select a capture mode, import a PDF or image with Android’s file picker, or share a file to RME. **Google auto scan** is an optional scanner in Tools.
+2. Review pages, reorder or rotate them, remove pages you do not need, and apply a document filter if useful. The optional Google scanner supports up to 20 pages per scan; ordinary file import and migration can preserve longer documents within RME's safety limits.
 3. Choose **Save to RME** if you want the document in RME's private on-device library. Unsaved work is not silently kept after process death.
 4. Reopen a saved document to edit it, run OCR, export it, or share it.
 
