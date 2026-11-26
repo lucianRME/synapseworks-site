@@ -4,6 +4,7 @@ Checked 20 October 2026. Product interfaces are genuine. The 640px and 960px
 variants are resized proportionally and encoded as WebP, without retouching,
 cropping, or inventing interface content.
 
+- `rme-ocr-review-180-*`: the current RME preview, resized proportionally from the [1.8.0 Google Play OCR screenshot](https://github.com/lucianRME/rme-pdf-scanner/blob/v1.8.0/assets/play-store/1.8.0/phone/03-ocr.png) (1080 × 1920).
 - `rme-tools-*`: approved `assets/play-store/screenshots/phone/04-pdf-tools.png`
   from the RME PDF Scanner repository, 1264 × 1264. The adjacent store-asset
   README identifies the set as finalized v1.7.0 marketing assets. It contains

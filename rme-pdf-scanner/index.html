@@ -6,10 +6,10 @@
   <link rel="stylesheet" href="/styles.css?v=20261020-products-menu">
   <title>RME: Private PDF Scanner for Android | SynapseWorks</title>
   <link rel="canonical" href="https://synapseworks.org/rme-pdf-scanner/">
-  <meta name="description" content="RME: Private PDF Scanner for Android with on-device OCR, searchable PDFs, Share-Safe redaction and a local library. No ads or RME account.">
+  <meta name="description" content="Scan books and IDs on Android, review OCR on your device, fill PDF forms and export editable Word documents, receipt reports or tables. No RME account or ads.">
   <meta property="og:site_name" content="SynapseWorks">
   <meta property="og:title" content="RME: Private PDF Scanner for Android">
-  <meta property="og:description" content="Private, local-first Android scanning with on-device OCR, Share-Safe redaction, searchable PDFs, migration and portable backup.">
+  <meta property="og:description" content="Scan book spreads, review text on your phone and turn printed pages into searchable PDFs, Word documents and spreadsheets.">
   <meta property="og:url" content="https://synapseworks.org/rme-pdf-scanner/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://synapseworks.org/rme-pdf-scanner/og.png">
@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="RME: Private PDF Scanner — Private PDF &amp; Document Scanner — Offline OCR · No Ads · No Tracking">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="RME: Private PDF Scanner for Android">
-  <meta name="twitter:description" content="Private, local-first Android scanning with on-device OCR, Share-Safe redaction, searchable PDFs, migration and portable backup.">
+  <meta name="twitter:description" content="Scan book spreads, review text on your phone and turn printed pages into searchable PDFs, Word documents and spreadsheets.">
   <meta name="twitter:image" content="https://synapseworks.org/rme-pdf-scanner/og.png">
   <meta name="twitter:image:alt" content="RME: Private PDF Scanner — Private PDF &amp; Document Scanner — Offline OCR · No Ads · No Tracking">
   <script type="application/ld+json">
@@ -28,7 +28,7 @@
       "@type": "MobileApplication",
       "name": "RME: Private PDF Scanner",
       "alternateName": "RME",
-      "description": "Private, local-first Android document scanner with on-device OCR, full-library search, Share-Safe redaction, portable backup and searchable PDF export.",
+      "description": "Android document scanner with on-device OCR, searchable PDFs, book splitting, PDF forms, signatures and editable Office exports.",
       "url": "https://synapseworks.org/rme-pdf-scanner/",
       "image": "https://synapseworks.org/rme-pdf-scanner/og.png",
       "sameAs": "https://github.com/lucianRME/rme-pdf-scanner",
@@ -110,6 +110,7 @@
     .link-list li { margin-bottom: 8px; }
     @media (max-width: 760px) { .hero, .split { grid-template-columns: 1fr; } }
     @media (max-width: 640px) { .page-wrap { margin-top: 14px; padding: 0 18px 24px; } .hero-card, .card { padding: 20px; } }
+    .rme-refresh .hero-visual.rme-ocr-preview { width: min(72vw, 270px); justify-self: center; }
   </style>
   <script src="/site-navigation.js?v=20261020" defer></script>
   <link rel="stylesheet" href="/site-shell.css?v=20261020-secondary">
@@ -154,7 +155,7 @@
       <div class="hero-card">
         <div class="eyebrow">Android · Open source</div>
         <h1 id="rme-pdf-scanner-heading">RME: Private PDF Scanner</h1>
-        <p class="lede">Private, local-first Android scanning with on-device OCR, searchable PDFs, Share-Safe redaction and a document library that stays on your device.</p>
+        <p class="lede">Scan an open book into two pages, turn a printed table into a spreadsheet, or fill and sign a PDF. Your document library and text recognition stay on your Android device.</p>
         <a class="product-help" href="/faq/rme-pdf-scanner/">Help &amp; FAQ <span aria-hidden="true">&nbsp;→</span></a>
         <div class="cta-row">
           <a class="play-badge" href="https://play.google.com/store/apps/details?id=org.synapseworks.pageharbor&amp;utm_source=synapseworks&amp;utm_medium=website&amp;utm_campaign=rme_product" target="_blank" rel="noopener noreferrer" aria-label="Get RME: Private PDF Scanner on Google Play (opens in a new tab)"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="646" height="250"></a>
@@ -167,7 +168,7 @@
           <figcaption>SourceForge Rising Star · November 2026</figcaption>
         </figure>
       </div>
-      <figure class="hero-visual"><img src="/assets/products/rme-tools-960.webp" width="960" height="960" alt="RME: Private PDF Scanner tools shown in the actual Android app"></figure>
+      <figure class="hero-visual rme-ocr-preview"><img src="/assets/products/rme-ocr-review-180-540.webp" srcset="/assets/products/rme-ocr-review-180-360.webp 360w, /assets/products/rme-ocr-review-180-540.webp 540w" sizes="(max-width: 640px) 72vw, 270px" alt="OCR review in RME 1.8.0 on Android" width="540" height="960" decoding="async"></figure>
       <aside class="hero-note" aria-label="Product promise">
         <h2>Local-first by design</h2>
         <p>Documents saved to RME stay in an on-device library you can search, organize, back up and move. RME has no document backend, account system, ads, or RME analytics and tracking.</p>
@@ -182,9 +183,11 @@
       <h2 id="capabilities-heading">From capture to a useful local library</h2>
       <p class="section-intro">Scan paper, import files, recognize text, organize documents and prepare the PDF you need without sending documents to an RME backend.</p>
       <div class="grid">
-        <article class="card"><h3>Scan and organize</h3><p>Capture multiple pages, import PDFs or images through Android Share or the system file picker, and save documents in a local library with folders, subfolders, rename, move and smart local naming.</p></article>
-        <article class="card"><h3>OCR and search</h3><p>Run multilingual on-device OCR, review and correct text, explicitly re-run OCR, recognize documents in batches, search recognized text across the library and create searchable PDFs.</p></article>
-        <article class="card"><h3>PDF tools</h3><p>Merge documents, split or extract pages, extract recognized text, create searchable PDFs and prepare smaller files with Fit Upload Limit.</p></article>
+        <article class="card"><h3>Scan and organize</h3><p>Scan a batch, capture both sides of an ID, or split a photographed book spread into two pages. Straighten tilted photos and reduce shadows before saving to your local library.</p></article>
+        <article class="card"><h3>OCR and search</h3><p>Tap a passage to check its words against the scan. Review spelling offline, correct the text, then search across your saved documents or export a searchable PDF.</p></article>
+        <article class="card"><h3>PDF tools</h3><p>Merge PDFs, extract pages, fill compatible forms, add a handwritten signature or password-protect an exported copy.</p></article>
+        <article class="card"><h3>Editable exports</h3><p>Export supported pages as Word documents (DOCX), receipt reports as Excel workbooks (XLSX), reviewed tables as CSV and slides as PowerPoint files (PPTX).</p></article>
+        <article class="card"><h3>Offline translation</h3><p>On supported 64-bit ARM devices running Android 15 or later, translate recognized text after the language pack is installed. Google Play delivers packs for the Play edition. The standalone APK can import compatible local packs.</p></article>
         <article class="card"><h3>Move and protect</h3><p>Import PDFs or images exported by other scanner apps, make a portable or password-encrypted backup, restore on a new phone and optionally protect app access with Android device authentication.</p></article>
       </div>
     </section>
@@ -220,7 +223,7 @@
 
     <section class="section" aria-labelledby="export-heading">
       <h2 id="export-heading">Get RME for Android</h2>
-      <p class="section-intro">RME is available on Google Play. The source and latest stable release APK are also published on GitHub.</p>
+      <p class="section-intro">RME is available on Google Play. Get the standalone APK and checksums from GitHub or the <a href="https://sourceforge.net/projects/rme-pdf-scanner/">SourceForge mirror</a>. See the <a href="https://github.com/lucianRME/rme-pdf-scanner/releases/tag/v1.8.0">1.8.0 release notes</a> for supported exports and language-pack requirements.</p>
       <div class="cta-row">
         <a class="cta secondary" href="https://github.com/lucianRME/rme-pdf-scanner/releases/latest" target="_blank" rel="noopener noreferrer">View the latest GitHub release</a>
         <a class="cta secondary" href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22org.synapseworks.pageharbor%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FlucianRME%2Frme-pdf-scanner%22%2C%22author%22%3A%22SynapseWorks%22%2C%22name%22%3A%22RME%3A%20Private%20PDF%20Scanner%22%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%7D%22%7D" target="_blank" rel="noopener noreferrer">Install with Obtainium</a>

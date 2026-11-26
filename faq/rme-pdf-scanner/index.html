@@ -113,7 +113,7 @@
           </details>
           <details id="android-requirements" class="faq-item">
             <summary>Which devices does RME support?</summary>
-            <div class="answer"><p>RME is an Android app and requires Android 8.0 or later. The camera scanning flow uses Google ML Kit Document Scanner, delivered through Google Play services. Scanner availability depends on those components and device compatibility; installing an APK alone does not supply Google Play services.</p><a class="question-link" href="?category=getting-started#android-requirements" aria-label="Direct link: Which devices does RME support?">Link to this answer <span aria-hidden="true">↗</span></a></div>
+            <div class="answer"><p>RME runs on Android 8.0 and later. Its built-in camera asks for permission when you choose to scan. Google auto scan in Tools uses Google Play services. Offline translation has separate requirements: a supported 64-bit ARM device running Android 15 or later and a compatible language pack.</p><a class="question-link" href="?category=getting-started#android-requirements" aria-label="Direct link: Which devices does RME support?">Link to this answer <span aria-hidden="true">↗</span></a></div>
           </details>
           <details id="rme-account" class="faq-item">
             <summary>Do I need an account or subscription?</summary>
@@ -140,7 +140,7 @@
           <div class="category-heading"><h2 id="heading-scanning">Scanning &amp; quality</h2><p>Capture paper, review edges and improve readability.</p></div>
           <details id="scan-paper" class="faq-item">
             <summary>How do I scan a paper document?</summary>
-            <div class="answer"><p>Choose Scan, frame the page in the Google-provided scanner and review the detected edges before accepting it. After returning to RME, check orientation, page order and readability before saving or sharing.</p><a class="question-link" href="?category=scanning#scan-paper" aria-label="Direct link: How do I scan a paper document?">Link to this answer <span aria-hidden="true">↗</span></a></div>
+            <div class="answer"><p>Tap Scan, choose Document and photograph the page. Review the crop and orientation before saving. Choose Book for an open spread, ID for a two-sided card, or batch capture for several pages.</p><a class="question-link" href="?category=scanning#scan-paper" aria-label="Direct link: How do I scan a paper document?">Link to this answer <span aria-hidden="true">↗</span></a></div>
           </details>
           <details id="multiple-scan-pages" class="faq-item">
             <summary>Can I scan several pages into one document?</summary>
@@ -168,7 +168,7 @@
           </details>
           <details id="scanner-unavailable" class="faq-item">
             <summary>Why will the scanner not open or finish loading?</summary>
-            <div class="answer"><p>Check that Google Play services is available and up to date. Scanner resources may need to be obtained or updated by Google Play services, which can require a connection. If scanning is unavailable, you can still try importing a supported PDF or image; report persistent problems with your Android and RME versions.</p><a class="question-link" href="?category=scanning#scanner-unavailable" aria-label="Direct link: Why will the scanner not open or finish loading?">Link to this answer <span aria-hidden="true">↗</span></a></div>
+            <div class="answer"><p>For the built-in scanner, check that RME has camera permission in Android settings. You can also import a photo through the system picker. If Google auto scan in Tools is unavailable, check Google Play services or use the built-in scanner.</p><a class="question-link" href="?category=scanning#scanner-unavailable" aria-label="Direct link: Why will the scanner not open or finish loading?">Link to this answer <span aria-hidden="true">↗</span></a></div>
           </details>
         </section>
         <section class="faq-category" data-category="import-migration" aria-labelledby="heading-import-migration">
@@ -207,7 +207,7 @@
           </details>
           <details id="import-originals" class="faq-item">
             <summary>Will importing or deleting a document in RME delete my original file?</summary>
-            <div class="answer"><p>No. Imported files remain under your or the source provider’s control. Deleting a saved RME document removes its private library copy, not the external file you originally selected. Separately delete exported or source files at their own locations when needed.</p><a class="question-link" href="?category=import-migration#import-originals" aria-label="Direct link: Will importing or deleting a document in RME delete my original file?">Link to this answer <span aria-hidden="true">↗</span></a></div>
+            <div class="answer"><p>No. Your source file stays where you selected it. Deleting a saved RME document moves the app’s copy to the Recycle bin. You can restore it or permanently delete it there. Exports and existing backups are separate copies.</p><a class="question-link" href="?category=import-migration#import-originals" aria-label="Direct link: Will importing or deleting a document in RME delete my original file?">Link to this answer <span aria-hidden="true">↗</span></a></div>
           </details>
         </section>
         <section class="faq-category" data-category="page-editing" aria-labelledby="heading-page-editing">
@@ -234,7 +234,7 @@
           </details>
           <details id="edit-imported-pdf" class="faq-item">
             <summary>Can I edit the wording or layout of an imported PDF?</summary>
-            <div class="answer"><p>RME’s document editor works with pages: adding, ordering, rotating, removing and applying visual filters. It is not a general word processor or desktop PDF layout editor. Correcting OCR text changes recognized text, not the words printed in the page image.</p><a class="question-link" href="?category=page-editing#edit-imported-pdf" aria-label="Direct link: Can I edit the wording or layout of an imported PDF?">Link to this answer <span aria-hidden="true">↗</span></a></div>
+            <div class="answer"><p>For compatible PDF text, select the text, review your edit and save a separate PDF. Visual replacement can cover an area and draw new text over it, leaving the original text extractable. Use Share-Safe blackout redaction to remove sensitive content.</p><a class="question-link" href="?category=page-editing#edit-imported-pdf" aria-label="Direct link: Can I edit the wording or layout of an imported PDF?">Link to this answer <span aria-hidden="true">↗</span></a></div>
           </details>
           <details id="save-edits" class="faq-item">
             <summary>Do my edits automatically change PDFs I already exported?</summary>
@@ -269,7 +269,7 @@
           </details>
           <details id="ocr-correct" class="faq-item">
             <summary>Can I correct a word that OCR recognized incorrectly?</summary>
-            <div class="answer"><p>Yes. Open Review text, edit the recognized text for the page and save the correction. The correction is local text data; it does not retouch the page image. Use the review controls to return to recognized text if you want to remove a correction.</p><a class="question-link" href="?category=ocr#ocr-correct" aria-label="Direct link: Can I correct a word that OCR recognized incorrectly?">Link to this answer <span aria-hidden="true">↗</span></a></div>
+            <div class="answer"><p>Yes. Open the OCR review, tap a passage to compare it with the scan, and edit the text or review offline spelling suggestions. Saved corrections apply to the recognized text. The original page image stays intact.</p><a class="question-link" href="?category=ocr#ocr-correct" aria-label="Direct link: Can I correct a word that OCR recognized incorrectly?">Link to this answer <span aria-hidden="true">↗</span></a></div>
           </details>
           <details id="ocr-rerun" class="faq-item">
             <summary>Can I re-run OCR on one page or the whole document?</summary>
@@ -332,7 +332,7 @@
           </details>
           <details id="delete-document" class="faq-item">
             <summary>Can I recover a deleted document from a trash folder?</summary>
-            <div class="answer"><p>The current library has no trash or undo-restore layer for deleted documents. Confirmed deletion permanently removes RME’s private pages, thumbnail, metadata and indexed text. Restore from a portable backup or import an external copy if you still have one.</p><a class="question-link" href="?category=library#delete-document" aria-label="Direct link: Can I recover a deleted document from a trash folder?">Link to this answer <span aria-hidden="true">↗</span></a></div>
+            <div class="answer"><p>Yes. Open the Recycle bin to restore a deleted document to your library. Items stay there until you restore them, permanently delete them, empty the bin or clear the app’s data. New portable backups exclude items in the bin.</p><a class="question-link" href="?category=library#delete-document" aria-label="Direct link: Can I recover a deleted document from a trash folder?">Link to this answer <span aria-hidden="true">↗</span></a></div>
           </details>
           <details id="library-not-file-manager" class="faq-item">
             <summary>Can RME manage every file on my phone?</summary>
@@ -343,7 +343,7 @@
           <div class="category-heading"><h2 id="heading-export-sharing">Export, sharing &amp; computers</h2><p>Save usable files and send them to your chosen destination.</p></div>
           <details id="export-formats" class="faq-item">
             <summary>Which formats can I export?</summary>
-            <div class="answer"><p>You can save or share PDFs, export JPEG pages and extract recognized text through the relevant document actions. Use the searchable PDF action when the exported PDF needs recognized text that a viewer can search.</p><a class="question-link" href="?category=export-sharing#export-formats" aria-label="Direct link: Which formats can I export?">Link to this answer <span aria-hidden="true">↗</span></a></div>
+            <div class="answer"><p>Save pages as PDF or JPEG, or create a searchable PDF after OCR. Export supported pages to Word (DOCX), receipt reports to Excel (XLSX), reviewed tables to CSV or slides to PowerPoint (PPTX). Check the export preview before saving.</p><a class="question-link" href="?category=export-sharing#export-formats" aria-label="Direct link: Which formats can I export?">Link to this answer <span aria-hidden="true">↗</span></a></div>
           </details>
           <details id="export-location" class="faq-item">
             <summary>How do I choose where a PDF is saved?</summary>
@@ -402,7 +402,7 @@
           </details>
           <details id="pdf-forms-signatures" class="faq-item">
             <summary>Can I fill PDF forms, add signatures or convert to Word and Excel?</summary>
-            <div class="answer"><p>The current app does not provide a general form-filling, drawn-signature or Word/Excel conversion workflow. RME’s tools focus on pages, OCR, searchable PDFs and prepared copies. Use a suitable editor for interactive forms, signing or structured office-document conversion.</p><a class="question-link" href="?category=pdf-tools#pdf-forms-signatures" aria-label="Direct link: Can I fill PDF forms, add signatures or convert to Word and Excel?">Link to this answer <span aria-hidden="true">↗</span></a></div>
+            <div class="answer"><p>Yes. Fill supported fields in a compatible PDF form and save an editable copy. You can also place a handwritten signature. For Office exports, choose editable Word (DOCX) for supported pages or Excel (XLSX) for reviewed receipt reports. Reviewed tables can be saved as CSV.</p><a class="question-link" href="?category=pdf-tools#pdf-forms-signatures" aria-label="Direct link: Can I fill PDF forms, add signatures or convert to Word and Excel?">Link to this answer <span aria-hidden="true">↗</span></a></div>
           </details>
         </section>
         <section class="faq-category" data-category="upload-limits" aria-labelledby="heading-upload-limits">
@@ -577,7 +577,7 @@
           </details>
           <details id="delete-all-data" class="faq-item">
             <summary>How do I remove my documents and app data?</summary>
-            <div class="answer"><p>Delete saved documents in the library, or use Android’s clear-app-data or uninstall action to remove RME’s private data. These actions do not delete copies you exported, shared or backed up elsewhere. Delete those separately at their chosen destinations. Read the <a href="/rme-pdf-scanner/privacy/">full privacy policy</a> for retention details.</p><a class="question-link" href="?category=privacy-security#delete-all-data" aria-label="Direct link: How do I remove my documents and app data?">Link to this answer <span aria-hidden="true">↗</span></a></div>
+            <div class="answer"><p>To remove a saved document permanently, delete it from the library and then delete it from the Recycle bin. Clearing Android app data or uninstalling removes RME’s private data. Delete any copies you exported, shared or backed up separately.</p><a class="question-link" href="?category=privacy-security#delete-all-data" aria-label="Direct link: How do I remove my documents and app data?">Link to this answer <span aria-hidden="true">↗</span></a></div>
           </details>
         </section>
         <section class="faq-category" data-category="support" aria-labelledby="heading-support">
