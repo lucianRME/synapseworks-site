@@ -8,7 +8,7 @@ const locales = read('locales/home.tsv').trim().split('\n').slice(1).map(row => 
 const base = 'https://synapseworks.org';
 const prefix = lang => lang === 'en' ? '/' : '/' + lang.toLowerCase() + '/';
 const products = ['rme-pdf-scanner/', 'products/submit-guard/', 'apps/decision-register/', 'apps/synapse/', 'human-translator/'];
-const routes = [...products, 'products/', 'products/browser-tools/', 'products/jira-apps/'];
+const routes = [...products, 'products/', 'products/browser-tools/', 'products/jira-apps/', 'rme-pdf-scanner/donate/'];
 const sitemap = read('sitemap.xml');
 
 test('each product and directory has 49 distinct reciprocal language URLs and local navigation', () => {
@@ -31,6 +31,28 @@ test('each product and directory has 49 distinct reciprocal language URLs and lo
         assert.ok(html.includes('hreflang="' + other + '" href="' + base + to + '"'));
       }
     }
+  }
+});
+
+test('each scanner links to its translated donation page with the same three recipients', () => {
+  const methods = [
+    'https://github.com/sponsors/lucianRME',
+    'https://revolut.me/lirimie',
+    'https://paypal.me/LucianIrimie',
+  ];
+  const rtl = new Set(['ar', 'ckb', 'fa', 'he', 'ug', 'ur']);
+  const translations = read('locales/donate.tsv').trim().split('\n').slice(1);
+  assert.equal(translations.length, locales.length);
+  for (const row of translations) {
+    const [locale, title] = row.split('|');
+    const product = prefix(locale) + 'rme-pdf-scanner/';
+    const path = product + 'donate/';
+    const html = read(path.slice(1) + 'index.html');
+    assert.ok(read(product.slice(1) + 'index.html').includes('href="' + path + '"'));
+    assert.ok(html.includes('<html lang="' + locale + '" dir="' + (rtl.has(locale) ? 'rtl' : 'ltr') + '">'));
+    assert.ok(html.includes('<h1>' + title + '</h1>'));
+    const links = [...html.matchAll(/class="donation-card" href="([^"]+)"/g)];
+    assert.deepEqual(links.map(match => match[1]), methods);
   }
 });
 
