@@ -175,6 +175,7 @@ def update_block(document, name, content):
 def primary_files(locales):
     details = suite.read_copy(ROOT, locales)
     human = suite.read_copy(ROOT, locales, "human-translator.tsv", fields=5)
+    donations = suite.read_copy(ROOT, locales, "donate.tsv", fields=5)
     english_tool = (ROOT / "human-translator/index.html").read_text()
     suite_slugs = [path[1:] for _, path in PRODUCTS[1:]] + list(suite.CATALOGS)
     copies = scanner.load_copy()
@@ -189,8 +190,14 @@ def primary_files(locales):
         f"  <url><loc>{ORIGIN}{locale.path}{scanner.PRODUCT}</loc></url>" for locale in locales[1:])
     entries += "\n" + "\n".join(f"  <url><loc>{ORIGIN}/ro/{slug}</loc></url>" for slug in scanner.GUIDES)
     entries += "".join(f"\n  <url><loc>{ORIGIN}{loc.path}{slug}</loc></url>" for loc in locales[1:] for slug in [*suite_slugs, "human-translator/"])
+    entries += "".join(f"\n  <url><loc>{ORIGIN}{loc.path}{scanner.DONATE}</loc></url>" for loc in locales[1:])
     yield sitemap, update_block(sitemap.read_text(), "localized homepages", entries)
     product_links = alternate_links(locales, scanner.PRODUCT)
+    donation_links = alternate_links(locales, scanner.DONATE)
+    for locale in locales:
+        yield ROOT / locale.path.strip("/") / scanner.DONATE / "index.html", scanner.donation_page(
+            locale, donations[locale.code], donation_links, language_switcher(locale, locales, scanner.DONATE),
+            locale.code in RTL)
     english_product = ROOT / scanner.PRODUCT / "index.html"
     product = update_block(english_product.read_text(), "scanner alternates", product_links)
     product = update_block(product, "scanner demo", scanner.demo(copies["en"]))
@@ -223,7 +230,7 @@ def primary_files(locales):
             yield folder / slug / "index.html", html
         yield folder / scanner.PRODUCT / "index.html", scanner.product_page(
             locale, copies[locale.code], product_links, language_switcher(locale, locales, scanner.PRODUCT),
-            locale.code in RTL)
+            locale.code in RTL, donations[locale.code][0])
 
 
 def header_block(html, name, content, before):
