@@ -5,6 +5,8 @@ import re
 import sys
 from typing import NamedTuple
 
+import scanner_pages as scanner
+
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://synapseworks.org"
 RTL = {"ar", "ckb", "fa", "he", "ug", "ur"}
@@ -50,20 +52,20 @@ def read_locales():
     return locales
 
 
-def alternate_links(locales):
+def alternate_links(locales, suffix=""):
     return "\n".join(
-        ['  <link rel="alternate" hreflang="x-default" href="' + ORIGIN + '/">']
-        + [f'  <link rel="alternate" hreflang="{locale.code}" href="{ORIGIN}{locale.path}">'
+        ['  <link rel="alternate" hreflang="x-default" href="' + ORIGIN + '/' + suffix + '">']
+        + [f'  <link rel="alternate" hreflang="{locale.code}" href="{ORIGIN}{locale.path}{suffix}">'
            for locale in locales]
     )
 
 
-def language_switcher(current, locales):
+def language_switcher(current, locales, suffix=""):
     options = []
     for locale in locales:
         active = ' aria-current="page"' if locale == current else ""
         options.append(
-            f'          <li><a href="{locale.path}" lang="{locale.code}" hreflang="{locale.code}"'
+            f'          <li><a href="{locale.path}{suffix}" lang="{locale.code}" hreflang="{locale.code}"'
             f' dir="auto"{active}>{escape(locale.name)}</a></li>'
         )
     return f'''    <details class="site-languages" id="languages">
@@ -77,16 +79,23 @@ def language_switcher(current, locales):
     </details>'''
 
 
-def localized_home(locale, locales):
+def localized_home(locale, locales, copy):
     code = locale.code
     direction = "rtl" if code in RTL else "ltr"
     title = f"SynapseWorks | {escape(locale.headline)}"
     description = escape(locale.description)
     cards = []
     for (name, destination), text in zip(PRODUCTS, locale[9:13], strict=True):
+        link_language = "en"
+        actions = ""
+        if destination == "/" + scanner.PRODUCT:
+            destination = locale.path + scanner.PRODUCT
+            link_language = locale.code
+            actions = (f'<div class="scanner-actions">{scanner.install_action(copy)} '
+                       f'<a href="{destination}#demo">{copy.walkthrough}</a></div>')
         cards.append(f'''          <article class="product-card">
-            <h3 class="product-name"><a href="{destination}" hreflang="en" lang="en" dir="ltr">{name}</a></h3>
-            <p class="product-description">{escape(text)}</p>
+            <h3 class="product-name"><a href="{destination}" hreflang="{link_language}" lang="en" dir="ltr">{name}</a></h3>
+            <p class="product-description">{escape(text)}</p>{actions}
           </article>''')
     return f'''<!DOCTYPE html>
 <html lang="{code}" dir="{direction}">
@@ -107,6 +116,7 @@ def localized_home(locale, locales):
   <link rel="stylesheet" href="/suite.css?v=20261020-shell">
   <link rel="stylesheet" href="/site-shell.css?v=20261020-secondary">
   <link rel="stylesheet" href="/site-languages.css?v=1">
+  <link rel="stylesheet" href="/scanner-demo.css">
   <script src="/site-languages.js?v=1" defer></script>
 </head>
 <body class="suite-page home-page site-shell localized-home">
@@ -162,14 +172,40 @@ def update_block(document, name, content):
 
 
 def output_files(locales):
+    copies = scanner.load_copy()
+    if set(copies) != {locale.code for locale in locales}:
+        raise ValueError("Missing or unexpected Scanner locale.")
     english = ROOT / "index.html"
     html = update_block(english.read_text(), "language alternates", alternate_links(locales))
     yield english, update_block(html, "language switcher", language_switcher(locales[0], locales))
     sitemap = ROOT / "sitemap.xml"
     entries = "\n".join(f"  <url><loc>{ORIGIN}{locale.path}</loc></url>" for locale in locales[1:])
+    entries += "\n" + "\n".join(
+        f"  <url><loc>{ORIGIN}{locale.path}{scanner.PRODUCT}</loc></url>" for locale in locales[1:])
+    entries += "\n" + "\n".join(f"  <url><loc>{ORIGIN}/ro/{slug}</loc></url>" for slug in scanner.GUIDES)
     yield sitemap, update_block(sitemap.read_text(), "localized homepages", entries)
+    product_links = alternate_links(locales, scanner.PRODUCT)
+    english_product = ROOT / scanner.PRODUCT / "index.html"
+    product = update_block(english_product.read_text(), "scanner alternates", product_links)
+    product = update_block(product, "scanner demo", scanner.demo(copies["en"]))
+    yield english_product, update_block(product, "scanner languages", language_switcher(locales[0], locales, scanner.PRODUCT))
+    romanian = next(locale for locale in locales if locale.code == "ro")
+    guide_locales = [locales[0], romanian]
+    for slug, (title, description, body) in scanner.GUIDES.items():
+        links = alternate_links(guide_locales, slug)
+        english_guide = ROOT / slug / "index.html"
+        yield english_guide, update_block(english_guide.read_text(), "guide alternates", links)
+        content = (f'<article class="scanner-guide"><a href="/ro/rme-pdf-scanner/">RME: Private PDF Scanner</a>'
+                   f'<h1>{title}</h1><p>{description}</p>{body}{scanner.install_action(copies["ro"])}</article>')
+        yield ROOT / "ro" / slug / "index.html", scanner.document(
+            romanian, "/ro/" + slug, title, description, links,
+            language_switcher(romanian, guide_locales, slug), content, False)
     for locale in locales[1:]:
-        yield ROOT / locale.path.strip("/") / "index.html", localized_home(locale, locales)
+        folder = ROOT / locale.path.strip("/")
+        yield folder / "index.html", localized_home(locale, locales, copies[locale.code])
+        yield folder / scanner.PRODUCT / "index.html", scanner.product_page(
+            locale, copies[locale.code], product_links, language_switcher(locale, locales, scanner.PRODUCT),
+            locale.code in RTL)
 
 
 if __name__ == "__main__":
