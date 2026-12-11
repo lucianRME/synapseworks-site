@@ -92,7 +92,8 @@ def guide_links():
     ) + '</ul></nav>'
 
 
-def document(locale, path, title, description, alternates, header_menu, content, rtl):
+def document(locale, path, title, description, alternates, header_menu, content, rtl,
+             privacy_path="/rme-pdf-scanner/privacy/", image="/rme-pdf-scanner/og.png"):
     direction = "rtl" if rtl else "ltr"
     return f'''<!DOCTYPE html>
 <html lang="{locale.code}" dir="{direction}">
@@ -104,7 +105,7 @@ def document(locale, path, title, description, alternates, header_menu, content,
 {alternates}
   <meta property="og:title" content="{title}"><meta property="og:type" content="website">
   <meta property="og:description" content="{description}"><meta property="og:url" content="{SITE}{path}">
-  <meta property="og:image" content="{SITE}/rme-pdf-scanner/og.png">
+  <meta property="og:image" content="{SITE}{image}">
   <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/suite.css">
   <link rel="stylesheet" href="/site-shell.css"><link rel="stylesheet" href="/site-languages.css?v=1">
   <link rel="stylesheet" href="/scanner-demo.css"><script defer src="/site-languages.js?v=1"></script>
@@ -112,14 +113,14 @@ def document(locale, path, title, description, alternates, header_menu, content,
 <body class="suite-page site-shell">
   <header class="site-header site-header-languages">
     <a class="brand" href="{locale.path}">SynapseWorks</a>
-    <nav><a href="{locale.path}#products">{escape(locale.products)}</a><a href="/support/" hreflang="en">{escape(locale.support)}</a></nav>
+    <nav><a href="{locale.path}products/">{escape(locale.products)}</a><a href="/support/" hreflang="en">{escape(locale.support)}</a></nav>
 {header_menu}
   </header>
   <main class="suite-main"><div class="suite-container">
 {content}
   </div></main>
   <footer class="site-footer"><div class="site-container site-footer-layout">
-    <a href="{locale.path}">SynapseWorks</a><a hreflang="en" href="/rme-pdf-scanner/privacy/">{escape(locale.privacy)} (EN)</a>
+    <a href="{locale.path}">SynapseWorks</a><a hreflang="en" href="{privacy_path}">{escape(locale.privacy)} (EN)</a>
   </div></footer>
 </body></html>
 '''

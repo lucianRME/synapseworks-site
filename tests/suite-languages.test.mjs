@@ -1,0 +1,78 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
+
+const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+const locales = read('locales/home.tsv').trim().split('\n').slice(1).map(row => row.split('|')[0]);
+const base = 'https://synapseworks.org';
+const prefix = lang => lang === 'en' ? '/' : '/' + lang.toLowerCase() + '/';
+const products = ['rme-pdf-scanner/', 'products/submit-guard/', 'apps/decision-register/', 'apps/synapse/', 'human-translator/'];
+const routes = [...products, 'products/', 'products/browser-tools/', 'products/jira-apps/'];
+const sitemap = read('sitemap.xml');
+
+test('each product and directory has 49 distinct reciprocal language URLs and local navigation', () => {
+  for (const locale of locales) {
+    const home = read(prefix(locale).slice(1) + 'index.html');
+    const catalogue = read(prefix(locale).slice(1) + 'products/index.html');
+    for (const product of products) {
+      for (const page of [home, catalogue]) assert.ok(page.includes('href="' + prefix(locale) + product + '"'));
+    }
+    for (const route of routes) {
+      const path = prefix(locale) + route;
+      const html = read(path.slice(1) + 'index.html');
+      assert.ok(html.includes('lang="' + locale + '"'));
+      assert.ok(html.includes('rel="canonical" href="' + base + path + '"'));
+      assert.ok(sitemap.includes('<loc>' + base + path + '</loc>'));
+      const menu = html.match(/<details class="site-languages"[\s\S]*?<\/details>/)[0];
+      for (const other of locales) {
+        const to = prefix(other) + route;
+        assert.ok(menu.includes('href="' + to + '" lang="' + other + '"'), path + ' → ' + to);
+        assert.ok(html.includes('hreflang="' + other + '" href="' + base + to + '"'));
+      }
+    }
+  }
+});
+
+function visit({ language = 'en', path = '/apps/synapse/?source=website#result', saved, blocked = false, fallback = false }) {
+  const handlers = {};
+  const labels = [['en', 'English'], ['ro', 'Română'], ['ar', 'العربية']];
+  const options = labels.map(([hreflang, textContent]) => ({
+    hreflang, textContent, href: base + prefix(hreflang) + 'apps/synapse/', setAttribute() {}, removeAttribute() {},
+  }));
+  const label = {};
+  const menu = {
+    querySelectorAll: () => options, querySelector: () => label, hasAttribute: () => fallback,
+    addEventListener: (key, fn) => { handlers[key] = fn; },
+  };
+  const doc = { documentElement: { lang: language }, querySelector: sel => sel === '.site-languages' ? menu : null,
+    querySelectorAll: () => options, addEventListener() {} };
+  const url = new URL(path, base);
+  let redirect;
+  const storage = {
+    getItem: () => { if (blocked) throw Error(); return saved; },
+    setItem: (key, value) => { if (blocked) throw Error(); saved = value; },
+  };
+  runInNewContext(read('site-languages.js'), { document: doc, location: { href: url.href, search: url.search, hash: url.hash,
+    replace: to => { redirect = to; } }, localStorage: storage, URL, window: { addEventListener() {} } });
+  return { redirect, label, select(lang) { const option = options.find(o => o.hreflang === lang);
+    handlers.click({ target: { closest: () => option } }); return { saved, href: option.href }; } };
+}
+
+test('explicit selection carries through a new visit and preserves the product, query and fragment', () => {
+  const { saved, href } = visit({}).select('ro');
+  assert.equal(saved, 'ro');
+  assert.equal(href, base + '/ro/apps/synapse/?source=website#result');
+  assert.equal(visit({ saved }).redirect, href);
+  assert.equal(visit({ saved, language: 'ar', path: '/ar/apps/synapse/' }).redirect, undefined);
+  const english = visit({ saved, language: 'ro', path: '/ro/apps/synapse/' }).select('en').saved;
+  assert.equal(visit({ saved: english }).redirect, undefined);
+});
+
+test('English-only pages retain the preference, and restricted storage still permits normal navigation', () => {
+  const auxiliary = visit({ saved: 'ro', fallback: true });
+  assert.equal(auxiliary.redirect, undefined);
+  assert.equal(auxiliary.label.textContent, 'Română');
+  assert.equal(visit({ blocked: true }).select('ro').href, base + '/ro/apps/synapse/?source=website#result');
+  assert.equal(visit({ saved: 'invalid' }).redirect, undefined);
+});
