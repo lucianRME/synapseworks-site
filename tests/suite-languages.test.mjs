@@ -44,10 +44,14 @@ test('each scanner links to its translated donation page with the same three rec
   const translations = read('locales/donate.tsv').trim().split('\n').slice(1);
   assert.equal(translations.length, locales.length);
   for (const row of translations) {
-    const [locale, title] = row.split('|');
+    const fields = row.split('|');
+    const [locale, title] = fields;
+    const donateLabel = fields.at(-1);
     const product = prefix(locale) + 'rme-pdf-scanner/';
     const path = product + 'donate/';
     const html = read(path.slice(1) + 'index.html');
+    const homeHeader = read(prefix(locale).slice(1) + 'index.html').split('</header>')[0];
+    assert.ok(homeHeader.includes('<a href="' + path + '">' + donateLabel + '</a>'), path);
     assert.ok(read(product.slice(1) + 'index.html').includes('href="' + path + '"'));
     assert.ok(html.includes('<html lang="' + locale + '" dir="' + (rtl.has(locale) ? 'rtl' : 'ltr') + '">'));
     assert.ok(html.includes('<h1>' + title + '</h1>'));

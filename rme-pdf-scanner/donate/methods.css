@@ -1,26 +1,27 @@
 .donation-page {
-  max-width: 62rem;
+  max-width: 66rem;
   margin-inline: auto;
-  padding-block: clamp(2.5rem, 7vw, 6rem);
+  padding-block: clamp(2rem, 5vw, 4.5rem) clamp(2.5rem, 7vw, 6rem);
 }
 .donation-intro {
-  max-width: 44rem;
-  margin: 0 auto clamp(2rem, 5vw, 3.75rem);
+  max-width: 43rem;
+  margin: 0 auto clamp(1.75rem, 4.5vw, 3.5rem);
   text-align: center;
   overflow-wrap: anywhere;
 }
 .donation-intro > a { font-size: .9rem; font-weight: 600; }
 .donation-intro h1 {
   margin-block: .6rem 1rem;
-  font-size: clamp(2.25rem, 6vw, 4rem);
+  font-size: clamp(2.25rem, 5vw, 3.6rem);
   line-height: 1.1;
+  letter-spacing: -.025em;
   text-wrap: balance;
 }
-.donation-intro p { font-size: 1.125rem; color: var(--muted); text-wrap: pretty; }
+.donation-intro p { max-width: 53ch; margin-inline: auto; font-size: clamp(1rem, 2vw, 1.2rem); color: var(--muted); text-wrap: pretty; }
 .donation-methods {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+  gap: clamp(.85rem, 2vw, 1.65rem);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -29,11 +30,12 @@
   display: flex;
   height: 100%;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  text-align: center;
   padding: clamp(1.25rem, 3vw, 2rem);
   border: 1px solid var(--border);
   border-radius: 1.25rem;
-  background: var(--surface);
+  background: #f0f7f5;
   color: var(--text);
   text-decoration: none;
   overflow-wrap: anywhere;
@@ -44,12 +46,11 @@
 }
 .donation-page a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .method-icon {
-  box-sizing: content-box;
-  padding: .65rem;
-  border-radius: 1rem;
-  background: var(--accent-soft);
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
 }
-.donation-card h2 { margin-block: 1.25rem .25rem; font-size: 1.4rem; line-height: 1.3; }
+.donation-card h2 { margin-block: 1rem .25rem; font-size: clamp(1.1rem, 2vw, 1.35rem); line-height: 1.3; }
 .method-handle { color: var(--muted); font-size: .875rem; }
 .donation-card p { margin-block: 1rem 1.5rem; color: var(--muted); }
 .method-action { margin-block-start: auto; font-weight: 650; color: var(--accent); }
@@ -58,11 +59,13 @@
 .donation-card:hover .method-action { text-decoration: underline; text-underline-offset: .2em; }
 
 @media (max-width: 720px) {
+  .donation-page { max-width: 34rem; }
   .donation-methods { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
   .donation-methods .donation-card {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: start;
+    text-align: start;
     column-gap: 1rem;
   }
   .method-icon { grid-row: span 4; width: 2rem; height: 2rem; }
