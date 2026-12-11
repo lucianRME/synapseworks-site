@@ -101,3 +101,6 @@
 .localized-home .product-card .product-description {
   margin-bottom: 0 !important;
 }
+.translated-catalog { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 1.25rem; }
+.translated-catalog article { padding: 1.25rem; border: 1px solid var(--border, #dce4e8); border-radius: 12px; }
+.product-screenshot { width: min(100%, 640px); height: auto; margin-block: 1.5rem; }

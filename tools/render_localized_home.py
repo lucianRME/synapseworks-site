@@ -6,6 +6,7 @@ import sys
 from typing import NamedTuple
 
 import scanner_pages as scanner
+import suite_pages as suite
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://synapseworks.org"
@@ -79,24 +80,25 @@ def language_switcher(current, locales, suffix=""):
     </details>'''
 
 
-def localized_home(locale, locales, copy):
+def localized_home(locale, locales, copy, human_description):
     code = locale.code
     direction = "rtl" if code in RTL else "ltr"
     title = f"SynapseWorks | {escape(locale.headline)}"
     description = escape(locale.description)
     cards = []
     for (name, destination), text in zip(PRODUCTS, locale[9:13], strict=True):
-        link_language = "en"
+        link_language = locale.code
+        destination = locale.path + destination[1:]
         actions = ""
-        if destination == "/" + scanner.PRODUCT:
-            destination = locale.path + scanner.PRODUCT
-            link_language = locale.code
+        if destination == locale.path + scanner.PRODUCT:
             actions = (f'<div class="scanner-actions">{scanner.install_action(copy)} '
                        f'<a href="{destination}#demo">{copy.walkthrough}</a></div>')
         cards.append(f'''          <article class="product-card">
             <h3 class="product-name"><a href="{destination}" hreflang="{link_language}" lang="en" dir="ltr">{name}</a></h3>
             <p class="product-description">{escape(text)}</p>{actions}
           </article>''')
+    cards.append(f'<article class="product-card"><h3 class="product-name"><a href="{locale.path}human-translator/">'
+                 f'Human Translator</a></h3><p class="product-description">{human_description}</p></article>')
     return f'''<!DOCTYPE html>
 <html lang="{code}" dir="{direction}">
 <head>
@@ -123,7 +125,7 @@ def localized_home(locale, locales, copy):
   <header class="site-header site-header-languages">
     <a class="brand" href="{locale.path}" lang="en" dir="ltr">SynapseWorks</a>
     <nav>
-      <a href="#products">{escape(locale.products)}</a>
+      <a href="{locale.path}products/">{escape(locale.products)}</a>
       <a href="/docs/" hreflang="en">{escape(locale.docs)}</a>
       <a href="/support/" hreflang="en">{escape(locale.support)}</a>
     </nav>
@@ -139,7 +141,6 @@ def localized_home(locale, locales, copy):
       <section class="suite-section" id="products" aria-labelledby="suite-heading">
         <div class="section-heading">
           <h2 id="suite-heading">{escape(locale.products)}</h2>
-          <p>{escape(locale.english_notice)}</p>
         </div>
         <div class="product-grid">
 {chr(10).join(cards)}
@@ -171,7 +172,11 @@ def update_block(document, name, content):
     return f"{before}{start}\n{content}\n  {end}{after}"
 
 
-def output_files(locales):
+def primary_files(locales):
+    details = suite.read_copy(ROOT, locales)
+    human = suite.read_copy(ROOT, locales, "human-translator.tsv", fields=5)
+    english_tool = (ROOT / "human-translator/index.html").read_text()
+    suite_slugs = [path[1:] for _, path in PRODUCTS[1:]] + list(suite.CATALOGS)
     copies = scanner.load_copy()
     if set(copies) != {locale.code for locale in locales}:
         raise ValueError("Missing or unexpected Scanner locale.")
@@ -183,6 +188,7 @@ def output_files(locales):
     entries += "\n" + "\n".join(
         f"  <url><loc>{ORIGIN}{locale.path}{scanner.PRODUCT}</loc></url>" for locale in locales[1:])
     entries += "\n" + "\n".join(f"  <url><loc>{ORIGIN}/ro/{slug}</loc></url>" for slug in scanner.GUIDES)
+    entries += "".join(f"\n  <url><loc>{ORIGIN}{loc.path}{slug}</loc></url>" for loc in locales[1:] for slug in [*suite_slugs, "human-translator/"])
     yield sitemap, update_block(sitemap.read_text(), "localized homepages", entries)
     product_links = alternate_links(locales, scanner.PRODUCT)
     english_product = ROOT / scanner.PRODUCT / "index.html"
@@ -202,10 +208,64 @@ def output_files(locales):
             language_switcher(romanian, guide_locales, slug), content, False)
     for locale in locales[1:]:
         folder = ROOT / locale.path.strip("/")
-        yield folder / "index.html", localized_home(locale, locales, copies[locale.code])
+        yield folder / "index.html", localized_home(locale, locales, copies[locale.code], human[locale.code][0])
+        yield folder / "human-translator/index.html", suite.human_page(
+            locale, human[locale.code], english_tool, alternate_links(locales, "human-translator/"),
+            language_switcher(locale, locales, "human-translator/"), locale.code in RTL)
+        for slug in suite_slugs:
+            html = suite.page(
+                locale, slug, PRODUCTS, details[locale.code], alternate_links(locales, slug),
+                language_switcher(locale, locales, slug), locale.code in RTL)
+            if slug == "products/":
+                card = (f'<article class="product-card"><h2><a href="{locale.path}human-translator/">Human Translator</a></h2>'
+                        f'<p>{human[locale.code][0]}</p></article>')
+                html = html.replace('</article></div>', '</article>' + card + '</div>', 1)
+            yield folder / slug / "index.html", html
         yield folder / scanner.PRODUCT / "index.html", scanner.product_page(
             locale, copies[locale.code], product_links, language_switcher(locale, locales, scanner.PRODUCT),
             locale.code in RTL)
+
+
+def header_block(html, name, content, before):
+    if f"<!-- BEGIN {name} -->" not in html:
+        if before not in html:
+            raise ValueError(f"Missing insertion point {before}")
+        html = html.replace(before, f"<!-- BEGIN {name} --><!-- END {name} -->\n  " + before, 1)
+    return update_block(html, name, content)
+
+
+def output_files(locales):
+    files = dict(primary_files(locales))
+    suite_slugs = {path[1:] for _, path in PRODUCTS[1:]} | set(suite.CATALOGS)
+    sitemap = files[ROOT / "sitemap.xml"].split("<!-- BEGIN localized homepages -->")[0]
+    slugs = re.findall(r"<loc>https://synapseworks.org/([^<]*)</loc>", sitemap)
+    for slug in [*slugs, "docs/decision-register/"]:
+        path = ROOT / slug / "index.html"
+        html = files.get(path) or path.read_text()
+        if 'id="languages"' in html and "<!-- BEGIN suite languages -->" not in html:
+            continue
+        if slug in suite_slugs or slug == "human-translator/":
+            html = header_block(html, "suite alternates", alternate_links(locales, slug), "</head>")
+            menu = language_switcher(locales[0], locales, slug)
+        elif slug in scanner.GUIDES:
+            guide_locales = [loc for loc in locales if loc.code in {"en", "ro"}]
+            menu = language_switcher(locales[0], guide_locales, slug)
+        else:
+            menu = language_switcher(locales[0], locales, "products/").replace(
+                '<ul class="site-language-list">', '<ul class="site-language-list" aria-label="Product catalogue language">'
+            ).replace('aria-current="page"', 'data-default-language="en"').replace(
+                'id="languages"', 'id="languages" data-catalogue-language').replace(
+                '<span class="language-label">Language ', '<span class="language-label">Product catalogue language ').replace(
+                '</span><bdi>', '</span>Products · <bdi>')
+        html = html.replace('<header class="site-header">', '<header class="site-header site-header-languages">')
+        html = header_block(html, "suite languages", menu, "</header>")
+        if '/site-languages.js?' not in html:
+            html = html.replace("</head>", '  <link rel="stylesheet" href="/site-languages.css?v=2">\n'
+                                '  <script defer src="/site-languages.js?v=2"></script>\n</head>')
+        files[path] = html
+    for path, content in files.items():
+        yield path, content.replace("site-languages.js?v=1", "site-languages.js?v=2").replace(
+            "site-languages.css?v=1", "site-languages.css?v=2")
 
 
 if __name__ == "__main__":
