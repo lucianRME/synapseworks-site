@@ -80,7 +80,7 @@ def language_switcher(current, locales, suffix=""):
     </details>'''
 
 
-def localized_home(locale, locales, copy, human_description):
+def localized_home(locale, locales, copy, human_description, donate_label):
     code = locale.code
     direction = "rtl" if code in RTL else "ltr"
     title = f"SynapseWorks | {escape(locale.headline)}"
@@ -128,6 +128,7 @@ def localized_home(locale, locales, copy, human_description):
       <a href="{locale.path}products/">{escape(locale.products)}</a>
       <a href="/docs/" hreflang="en">{escape(locale.docs)}</a>
       <a href="/support/" hreflang="en">{escape(locale.support)}</a>
+      <a href="{locale.path}{scanner.DONATE}">{donate_label}</a>
     </nav>
 {language_switcher(locale, locales)}
   </header>
@@ -175,7 +176,7 @@ def update_block(document, name, content):
 def primary_files(locales):
     details = suite.read_copy(ROOT, locales)
     human = suite.read_copy(ROOT, locales, "human-translator.tsv", fields=5)
-    donations = suite.read_copy(ROOT, locales, "donate.tsv", fields=5)
+    donations = suite.read_copy(ROOT, locales, "donate.tsv", fields=6)
     english_tool = (ROOT / "human-translator/index.html").read_text()
     suite_slugs = [path[1:] for _, path in PRODUCTS[1:]] + list(suite.CATALOGS)
     copies = scanner.load_copy()
@@ -215,7 +216,8 @@ def primary_files(locales):
             language_switcher(romanian, guide_locales, slug), content, False)
     for locale in locales[1:]:
         folder = ROOT / locale.path.strip("/")
-        yield folder / "index.html", localized_home(locale, locales, copies[locale.code], human[locale.code][0])
+        yield folder / "index.html", localized_home(
+            locale, locales, copies[locale.code], human[locale.code][0], donations[locale.code][-1])
         yield folder / "human-translator/index.html", suite.human_page(
             locale, human[locale.code], english_tool, alternate_links(locales, "human-translator/"),
             language_switcher(locale, locales, "human-translator/"), locale.code in RTL)

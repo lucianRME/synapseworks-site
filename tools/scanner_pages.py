@@ -129,7 +129,7 @@ def document(locale, path, title, description, alternates, header_menu, content,
 
 
 def donation_page(locale, copy, alternates, menu, rtl):
-    title, intro, recurring, one_time, action = copy
+    title, intro, recurring, one_time, action, _ = copy
     methods = [
         ("GitHub Sponsors", "https://github.com/sponsors/lucianRME", "lucianRME", "heart", recurring),
         ("Revolut", "https://revolut.me/lirimie", "@lirimie", "wallet", one_time),
@@ -145,17 +145,17 @@ def donation_page(locale, copy, alternates, menu, rtl):
         <span class="method-action">{action} <span aria-hidden="true">↗</span></span>
       </a></li>''')
     content = f'''    <div class="donation-page">
-      <header class="donation-intro">
+      <div class="donation-intro">
         <a href="{locale.path}{PRODUCT}" lang="en" dir="ltr">RME: Private PDF Scanner</a>
         <h1>{title}</h1>
         <p>{intro}</p>
-      </header>
+      </div>
       <ul class="donation-methods">
 {chr(10).join(cards)}
       </ul>
     </div>'''
     return document(locale, locale.path + DONATE, title, intro, alternates, menu, content, rtl,
-                    stylesheet="/rme-pdf-scanner/donate/methods.css")
+                    stylesheet="/rme-pdf-scanner/donate/methods.css?v=2")
 
 
 def product_page(locale, copy, alternates, menu, rtl, donation_label):
