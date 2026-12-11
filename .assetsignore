@@ -20,3 +20,5 @@ readonly-preview.js
 wrangler.preview.toml
 wrangler.human-translator-preview.toml
 human-translator-preview.js
+
+locales/

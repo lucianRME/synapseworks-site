@@ -24,4 +24,54 @@
   <url><loc>https://synapseworks.org/faq/synapse/</loc></url>
   <url><loc>https://synapseworks.org/faq/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/human-translator/</loc></url>
+  <!-- BEGIN localized homepages -->
+  <url><loc>https://synapseworks.org/ar/</loc></url>
+  <url><loc>https://synapseworks.org/bn/</loc></url>
+  <url><loc>https://synapseworks.org/ca/</loc></url>
+  <url><loc>https://synapseworks.org/ckb/</loc></url>
+  <url><loc>https://synapseworks.org/cs/</loc></url>
+  <url><loc>https://synapseworks.org/de/</loc></url>
+  <url><loc>https://synapseworks.org/el/</loc></url>
+  <url><loc>https://synapseworks.org/es/</loc></url>
+  <url><loc>https://synapseworks.org/et/</loc></url>
+  <url><loc>https://synapseworks.org/fa/</loc></url>
+  <url><loc>https://synapseworks.org/fil/</loc></url>
+  <url><loc>https://synapseworks.org/fr/</loc></url>
+  <url><loc>https://synapseworks.org/gl/</loc></url>
+  <url><loc>https://synapseworks.org/he/</loc></url>
+  <url><loc>https://synapseworks.org/hi/</loc></url>
+  <url><loc>https://synapseworks.org/id/</loc></url>
+  <url><loc>https://synapseworks.org/it/</loc></url>
+  <url><loc>https://synapseworks.org/ja/</loc></url>
+  <url><loc>https://synapseworks.org/ka/</loc></url>
+  <url><loc>https://synapseworks.org/km/</loc></url>
+  <url><loc>https://synapseworks.org/kn/</loc></url>
+  <url><loc>https://synapseworks.org/ko/</loc></url>
+  <url><loc>https://synapseworks.org/ml/</loc></url>
+  <url><loc>https://synapseworks.org/mr/</loc></url>
+  <url><loc>https://synapseworks.org/nl/</loc></url>
+  <url><loc>https://synapseworks.org/nb/</loc></url>
+  <url><loc>https://synapseworks.org/oc/</loc></url>
+  <url><loc>https://synapseworks.org/pl/</loc></url>
+  <url><loc>https://synapseworks.org/pt-br/</loc></url>
+  <url><loc>https://synapseworks.org/pt-pt/</loc></url>
+  <url><loc>https://synapseworks.org/ru/</loc></url>
+  <url><loc>https://synapseworks.org/ro/</loc></url>
+  <url><loc>https://synapseworks.org/sk/</loc></url>
+  <url><loc>https://synapseworks.org/sr-latn/</loc></url>
+  <url><loc>https://synapseworks.org/sr-cyrl/</loc></url>
+  <url><loc>https://synapseworks.org/sv/</loc></url>
+  <url><loc>https://synapseworks.org/ta/</loc></url>
+  <url><loc>https://synapseworks.org/te/</loc></url>
+  <url><loc>https://synapseworks.org/th/</loc></url>
+  <url><loc>https://synapseworks.org/tr/</loc></url>
+  <url><loc>https://synapseworks.org/ug/</loc></url>
+  <url><loc>https://synapseworks.org/uk/</loc></url>
+  <url><loc>https://synapseworks.org/ur/</loc></url>
+  <url><loc>https://synapseworks.org/uz/</loc></url>
+  <url><loc>https://synapseworks.org/vi/</loc></url>
+  <url><loc>https://synapseworks.org/zh-cn/</loc></url>
+  <url><loc>https://synapseworks.org/zh-hk/</loc></url>
+  <url><loc>https://synapseworks.org/zh-tw/</loc></url>
+  <!-- END localized homepages -->
 </urlset>
