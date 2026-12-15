@@ -1,14 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
+import worker from '../worker.js';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const locales = read('locales/home.tsv').trim().split('\n').slice(1).map(row => row.split('|')[0]);
 const base = 'https://synapseworks.org';
 const prefix = lang => lang === 'en' ? '/' : '/' + lang.toLowerCase() + '/';
 const products = ['rme-pdf-scanner/', 'products/submit-guard/', 'apps/decision-register/', 'apps/synapse/', 'human-translator/'];
-const routes = [...products, 'products/', 'products/browser-tools/', 'products/jira-apps/', 'rme-pdf-scanner/donate/'];
+const routes = [...products, 'products/', 'products/browser-tools/', 'products/jira-apps/', 'donate/'];
 const sitemap = read('sitemap.xml');
 
 test('each product and directory has 49 distinct reciprocal language URLs and local navigation', () => {
@@ -34,7 +35,12 @@ test('each product and directory has 49 distinct reciprocal language URLs and lo
   }
 });
 
-test('each scanner links to its translated donation page with the same three recipients', () => {
+test('only homepages promote donations, with the same three destinations in every language', () => {
+  const payments = /Tip the developer|\/donate\/|github\.com\/sponsors\/|paypal\.me\/|revolut\.me\//i;
+  assert.doesNotMatch(sitemap, /rme-pdf-scanner\/donate/);
+  for (const route of ['support/', 'faq/rme-pdf-scanner/', 'rme-pdf-scanner/privacy/']) {
+    assert.doesNotMatch(read(route + 'index.html'), payments);
+  }
   const methods = [
     'https://github.com/sponsors/lucianRME',
     'https://revolut.me/lirimie',
@@ -47,16 +53,34 @@ test('each scanner links to its translated donation page with the same three rec
     const fields = row.split('|');
     const [locale, title] = fields;
     const donateLabel = fields.at(-1);
-    const product = prefix(locale) + 'rme-pdf-scanner/';
-    const path = product + 'donate/';
+    const path = prefix(locale) + 'donate/';
     const html = read(path.slice(1) + 'index.html');
     const homeHeader = read(prefix(locale).slice(1) + 'index.html').split('</header>')[0];
     assert.ok(homeHeader.includes('<a href="' + path + '">' + donateLabel + '</a>'), path);
-    assert.ok(read(product.slice(1) + 'index.html').includes('href="' + path + '"'));
+    for (const product of products) {
+      assert.doesNotMatch(read(prefix(locale).slice(1) + product + 'index.html'), payments);
+    }
+    assert.doesNotMatch(html, /rme-pdf-scanner|Private PDF Scanner|\bRME\b/i);
+    assert.ok(title.includes('SynapseWorks'));
+    assert.ok(html.includes('href="/privacy/"'));
+    assert.ok(html.includes('content="' + base + path + '"'));
     assert.ok(html.includes('<html lang="' + locale + '" dir="' + (rtl.has(locale) ? 'rtl' : 'ltr') + '">'));
     assert.ok(html.includes('<h1>' + title + '</h1>'));
     const links = [...html.matchAll(/class="donation-card" href="([^"]+)"/g)];
     assert.deepEqual(links.map(match => match[1]), methods);
+  }
+});
+
+test('old scanner donation links permanently redirect to the same language and retain query strings', async () => {
+  for (const locale of locales) {
+    const old = prefix(locale) + 'rme-pdf-scanner/donate';
+    assert.equal(existsSync(new URL('..' + old + '/index.html', import.meta.url)), false);
+    for (const suffix of ['', '/', '/index.html']) {
+      const query = '?ref=old&lang=' + locale;
+      const response = await worker.fetch(new Request(base + old + suffix + query), {});
+      assert.equal(response.status, 301);
+      assert.equal(response.headers.get('Location'), base + prefix(locale) + 'donate/' + query);
+    }
   }
 });
 

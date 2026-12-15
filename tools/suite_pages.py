@@ -4,6 +4,7 @@ import re
 
 import scanner_pages
 
+DONATE = "donate/"
 CATALOGS = {"products/": (0, 1, 2, 3), "products/browser-tools/": (1,), "products/jira-apps/": (2, 3)}
 STORES = (
     ("Chrome Web Store", "https://chromewebstore.google.com/detail/egplmjbdpaffiejoiihpgcndmlkbagjg"),
@@ -67,6 +68,36 @@ def page(locale, slug, products, copy, alternates, menu, rtl):
         content += f'<nav class="scanner-guide"><h2><a href="{locale.path}products/">{escape(locale.products)}</a></h2><ul>{related}</ul></nav>'
     return scanner_pages.document(locale, locale.path + slug, title, description, alternates, menu, content, rtl,
                                   privacy_path=privacy, image=image)
+
+
+def donation_page(locale, copy, alternates, menu, rtl):
+    title, intro, recurring, one_time, action, _ = copy
+    methods = [
+        ("GitHub Sponsors", "https://github.com/sponsors/lucianRME", "lucianRME", "heart", recurring),
+        ("Revolut", "https://revolut.me/lirimie", "@lirimie", "wallet", one_time),
+        ("PayPal", "https://paypal.me/LucianIrimie", "LucianIrimie", "credit-card", one_time),
+    ]
+    cards = []
+    for name, url, handle, icon, description in methods:
+        cards.append(f'''      <li><a class="donation-card" href="{url}" rel="noreferrer">
+        <img class="method-icon" src="/assets/navigation/{icon}.svg" alt="" width="44" height="44">
+        <h2><bdi>{name}</bdi></h2>
+        <bdi class="method-handle" dir="ltr">{handle}</bdi>
+        <p>{description}</p>
+        <span class="method-action">{action} <span aria-hidden="true">↗</span></span>
+      </a></li>''')
+    content = f'''    <div class="donation-page">
+      <div class="donation-intro">
+        <h1>{title}</h1>
+        <p>{intro}</p>
+      </div>
+      <ul class="donation-methods">
+{chr(10).join(cards)}
+      </ul>
+    </div>'''
+    return scanner_pages.document(
+        locale, locale.path + DONATE, title, intro, alternates, menu, content, rtl,
+        privacy_path="/privacy/", image="/og.svg", stylesheet="/donate/methods.css?v=1")
 
 
 def human_page(locale, copy, english, alternates, menu, rtl):

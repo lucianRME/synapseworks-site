@@ -128,7 +128,7 @@ def localized_home(locale, locales, copy, human_description, donate_label):
       <a href="{locale.path}products/">{escape(locale.products)}</a>
       <a href="/docs/" hreflang="en">{escape(locale.docs)}</a>
       <a href="/support/" hreflang="en">{escape(locale.support)}</a>
-      <a href="{locale.path}{scanner.DONATE}">{donate_label}</a>
+      <a href="{locale.path}{suite.DONATE}">{donate_label}</a>
     </nav>
 {language_switcher(locale, locales)}
   </header>
@@ -191,13 +191,13 @@ def primary_files(locales):
         f"  <url><loc>{ORIGIN}{locale.path}{scanner.PRODUCT}</loc></url>" for locale in locales[1:])
     entries += "\n" + "\n".join(f"  <url><loc>{ORIGIN}/ro/{slug}</loc></url>" for slug in scanner.GUIDES)
     entries += "".join(f"\n  <url><loc>{ORIGIN}{loc.path}{slug}</loc></url>" for loc in locales[1:] for slug in [*suite_slugs, "human-translator/"])
-    entries += "".join(f"\n  <url><loc>{ORIGIN}{loc.path}{scanner.DONATE}</loc></url>" for loc in locales[1:])
+    entries += "".join(f"\n  <url><loc>{ORIGIN}{loc.path}{suite.DONATE}</loc></url>" for loc in locales[1:])
     yield sitemap, update_block(sitemap.read_text(), "localized homepages", entries)
     product_links = alternate_links(locales, scanner.PRODUCT)
-    donation_links = alternate_links(locales, scanner.DONATE)
+    donation_links = alternate_links(locales, suite.DONATE)
     for locale in locales:
-        yield ROOT / locale.path.strip("/") / scanner.DONATE / "index.html", scanner.donation_page(
-            locale, donations[locale.code], donation_links, language_switcher(locale, locales, scanner.DONATE),
+        yield ROOT / locale.path.strip("/") / suite.DONATE / "index.html", suite.donation_page(
+            locale, donations[locale.code], donation_links, language_switcher(locale, locales, suite.DONATE),
             locale.code in RTL)
     english_product = ROOT / scanner.PRODUCT / "index.html"
     product = update_block(english_product.read_text(), "scanner alternates", product_links)
@@ -232,7 +232,7 @@ def primary_files(locales):
             yield folder / slug / "index.html", html
         yield folder / scanner.PRODUCT / "index.html", scanner.product_page(
             locale, copies[locale.code], product_links, language_switcher(locale, locales, scanner.PRODUCT),
-            locale.code in RTL, donations[locale.code][0])
+            locale.code in RTL)
 
 
 def header_block(html, name, content, before):
