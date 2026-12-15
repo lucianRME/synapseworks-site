@@ -28,7 +28,14 @@ export default {
       });
     }
     const pathname = url.pathname.replace(/\/$/, '') || '/';
+    // Old donation bookmarks should keep their language and query string.
+    const donation = pathname.match(/^(\/[a-z]{2,3}(?:-[a-z]{2,4})?)?\/rme-pdf-scanner\/donate(?:\/index\.html)?$/);
+    if (donation) {
+      url.pathname = (donation[1] || '') + '/donate/';
+      return Response.redirect(url, 301);
+    }
     const legacyProductRoutes = {
+      '/rme-pdf-scanner/donate/methods.css': '/donate/methods.css',
       '/pageharbor': '/rme-pdf-scanner/',
       '/pageharbor/privacy': '/rme-pdf-scanner/privacy/'
     };

@@ -6,7 +6,6 @@ from typing import NamedTuple
 BASE = Path(__file__).resolve().parents[1]
 SITE = "https://synapseworks.org"
 PRODUCT = "rme-pdf-scanner/"
-DONATE = PRODUCT + "donate/"
 ASSETS = "/assets/products/scanner-demo/"
 PLAY = ("https://play.google.com/store/apps/details?id=org.synapseworks.pageharbor"
         "&amp;utm_source=synapseworks&amp;utm_medium=website&amp;utm_campaign=rme_product")
@@ -128,37 +127,7 @@ def document(locale, path, title, description, alternates, header_menu, content,
 '''
 
 
-def donation_page(locale, copy, alternates, menu, rtl):
-    title, intro, recurring, one_time, action, _ = copy
-    methods = [
-        ("GitHub Sponsors", "https://github.com/sponsors/lucianRME", "lucianRME", "heart", recurring),
-        ("Revolut", "https://revolut.me/lirimie", "@lirimie", "wallet", one_time),
-        ("PayPal", "https://paypal.me/LucianIrimie", "LucianIrimie", "credit-card", one_time),
-    ]
-    cards = []
-    for name, url, handle, icon, description in methods:
-        cards.append(f'''      <li><a class="donation-card" href="{url}" rel="noreferrer">
-        <img class="method-icon" src="/assets/navigation/{icon}.svg" alt="" width="44" height="44">
-        <h2><bdi>{name}</bdi></h2>
-        <bdi class="method-handle" dir="ltr">{handle}</bdi>
-        <p>{description}</p>
-        <span class="method-action">{action} <span aria-hidden="true">↗</span></span>
-      </a></li>''')
-    content = f'''    <div class="donation-page">
-      <div class="donation-intro">
-        <a href="{locale.path}{PRODUCT}" lang="en" dir="ltr">RME: Private PDF Scanner</a>
-        <h1>{title}</h1>
-        <p>{intro}</p>
-      </div>
-      <ul class="donation-methods">
-{chr(10).join(cards)}
-      </ul>
-    </div>'''
-    return document(locale, locale.path + DONATE, title, intro, alternates, menu, content, rtl,
-                    stylesheet="/rme-pdf-scanner/donate/methods.css?v=2")
-
-
-def product_page(locale, copy, alternates, menu, rtl, donation_label):
+def product_page(locale, copy, alternates, menu, rtl):
     title = "RME: Private PDF Scanner"
     description = escape(locale.scanner)
     body = f'''    <section class="page-intro"><p class="eyebrow">Android</p>
@@ -167,6 +136,6 @@ def product_page(locale, copy, alternates, menu, rtl, donation_label):
     </section>
     {demo(copy)}
     {romanian_details() + guide_links() if locale.code == "ro" else ""}
-    <div class="scanner-actions"><a href="{locale.path}{DONATE}">{donation_label}</a>
+    <div class="scanner-actions">
       <a href="/rme-pdf-scanner/" hreflang="en">RME: Private PDF Scanner (English)</a></div>'''
     return document(locale, locale.path + PRODUCT, title, description, alternates, menu, body, rtl)
