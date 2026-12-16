@@ -194,6 +194,7 @@ def primary_files(locales):
     entries += "".join(f"\n  <url><loc>{ORIGIN}{loc.path}{slug}</loc></url>" for loc in locales[1:] for slug in [*suite_slugs, "human-translator/"])
     entries += "".join(f"\n  <url><loc>{ORIGIN}{loc.path}{suite.DONATE}</loc></url>" for loc in locales[1:])
     entries += "".join(f"\n  <url><loc>{ORIGIN}{loc.path}{POLICY}</loc></url>" for loc in locales[1:])
+    entries += "".join(f"\n  <url><loc>{ORIGIN}{loc.path}{SYNC_POLICY}</loc></url>" for loc in locales[1:])
     yield sitemap, update_block(sitemap.read_text(), "localized homepages", entries)
     product_links = alternate_links(locales, scanner.PRODUCT)
     donation_links = alternate_links(locales, suite.DONATE)
@@ -281,8 +282,43 @@ def localized_policies(locales, english):
             language_switcher(loc, locales, POLICY), body, loc.code in RTL, privacy_path="/privacy/")
 
 
+SYNC_POLICY = "rme-sync/privacy/"
+
+
+def sync_policies(locales):
+    """Provide the same complete, script-independent English policy in every locale."""
+    sections = (ROOT / "locales/sync-privacy.en.html").read_text().strip()
+    summaries = suite.read_copy(ROOT, locales[1:], "sync-privacy.tsv", fields=3)
+    links = alternate_links(locales, SYNC_POLICY)
+    for loc in locales:
+        english = loc.code == "en"
+        title = "RME Sync Privacy Policy" if english else f"{escape(loc.privacy)} · RME Sync"
+        description = "How RME Sync for Android handles transfers, pairing, folder access, automatic filing and deletion."
+        summary = ""
+        if not english:
+            description = summaries[loc.code][0]
+            paragraphs = "\n".join(f"      <p>{text}</p>" for text in summaries[loc.code])
+            summary = f"""{paragraphs}
+      <p><a href="mailto:privacy@synapseworks.org" dir="ltr">privacy@synapseworks.org</a></p>
+      <p>{escape(loc.english_notice)}</p>
+      <h2 lang="en" dir="ltr"><a href="/{SYNC_POLICY}" hreflang="en">Full privacy policy in English</a></h2>"""
+        body = f"""<article class="scanner-guide" style="overflow-wrap:anywhere">
+      <h1>{title}</h1>
+      <p><bdi>SynapseWorks · Android · 1.0.0 · <time datetime="2026-12-16">2026-12-16</time></bdi></p>
+{summary}
+      <div lang="en" dir="ltr" id="sync-policy">
+{sections}
+      </div>
+    </article>"""
+        yield ROOT / loc.path.strip("/") / SYNC_POLICY / "index.html", scanner.document(
+            loc, loc.path + SYNC_POLICY, title, description, links,
+            language_switcher(loc, locales, SYNC_POLICY), body, loc.code in RTL,
+            privacy_path="/privacy/", image="/og.svg")
+
+
 def output_files(locales):
     files = dict(primary_files(locales))
+    files.update(sync_policies(locales))
     files.update(localized_policies(locales, (ROOT / POLICY / "index.html").read_text()))
     suite_slugs = {path[1:] for _, path in PRODUCTS[1:]} | set(suite.CATALOGS)
     sitemap = files[ROOT / "sitemap.xml"].split("<!-- BEGIN localized homepages -->")[0]
