@@ -96,6 +96,11 @@ def document(locale, path, title, description, alternates, header_menu, content,
              privacy_path="/rme-pdf-scanner/privacy/", image="/rme-pdf-scanner/og.png",
              stylesheet="/scanner-demo.css"):
     direction = "rtl" if rtl else "ltr"
+    scanner_policy = privacy_path == "/rme-pdf-scanner/privacy/"
+    policy_locale = locale.code if scanner_policy else "en"
+    policy_label = escape(locale.privacy) + ("" if scanner_policy else " (EN)")
+    if scanner_policy:
+        privacy_path = locale.path + privacy_path.lstrip("/")
     return f'''<!DOCTYPE html>
 <html lang="{locale.code}" dir="{direction}">
 <head>
@@ -121,7 +126,7 @@ def document(locale, path, title, description, alternates, header_menu, content,
 {content}
   </div></main>
   <footer class="site-footer"><div class="site-container site-footer-layout">
-    <a href="{locale.path}">SynapseWorks</a><a hreflang="en" href="{privacy_path}">{escape(locale.privacy)} (EN)</a>
+    <a href="{locale.path}">SynapseWorks</a><a hreflang="{policy_locale}" href="{privacy_path}">{policy_label}</a>
   </div></footer>
 </body></html>
 '''

@@ -192,6 +192,7 @@ def primary_files(locales):
     entries += "\n" + "\n".join(f"  <url><loc>{ORIGIN}/ro/{slug}</loc></url>" for slug in scanner.GUIDES)
     entries += "".join(f"\n  <url><loc>{ORIGIN}{loc.path}{slug}</loc></url>" for loc in locales[1:] for slug in [*suite_slugs, "human-translator/"])
     entries += "".join(f"\n  <url><loc>{ORIGIN}{loc.path}{suite.DONATE}</loc></url>" for loc in locales[1:])
+    entries += "".join(f"\n  <url><loc>{ORIGIN}{loc.path}{POLICY}</loc></url>" for loc in locales[1:])
     yield sitemap, update_block(sitemap.read_text(), "localized homepages", entries)
     product_links = alternate_links(locales, scanner.PRODUCT)
     donation_links = alternate_links(locales, suite.DONATE)
@@ -243,8 +244,45 @@ def header_block(html, name, content, before):
     return update_block(html, name, content)
 
 
+POLICY = "rme-pdf-scanner/privacy/"
+
+
+def localized_policies(locales, english):
+    # A concise notice in the reader's language, with all original technical
+    # and website terms available inline even if scripts are disabled.
+    sections = english.split('<article class="reading-copy">', 1)[1].split('</article>', 1)[0]
+    rows = (ROOT / "locales/scanner-privacy.tsv").read_text().splitlines()
+    notices = {}
+    for row in rows:
+        code, documents, filing, sdk = row.split("|")
+        if code in notices or "RME Sync" not in filing or "ML Kit" not in sdk or "Google Play" not in sdk:
+            raise ValueError(f"Check privacy translations for {code}")
+        notices[code] = [escape(text) for text in (documents, filing, sdk)]
+    if set(notices) != {loc.code for loc in locales[1:]}:
+        raise ValueError("Check Scanner policy language coverage")
+    for loc in locales[1:]:
+        title = f"{escape(loc.privacy)} · RME: Private PDF Scanner"
+        paragraphs = "".join(f"<p>{text}</p>" for text in notices[loc.code])
+        body = f"""<article class="scanner-guide" style="overflow-wrap:anywhere">
+      <a href="{loc.path}rme-pdf-scanner/">RME: Private PDF Scanner</a>
+      <h1>{escape(loc.privacy)}</h1>
+      <p><bdi>SynapseWorks · Android · 1.9.0 · 2026-12-16</bdi></p>
+      {paragraphs}
+      <p><a href="mailto:privacy@synapseworks.org">privacy@synapseworks.org</a></p>
+      <p>{escape(loc.english_notice)}</p>
+      <div lang="en" dir="ltr">
+        <h2><a href="/{POLICY}">Full privacy policy in English</a></h2>
+        {sections.strip()}
+      </div>
+    </article>"""
+        yield ROOT / loc.path.strip("/") / POLICY / "index.html", scanner.document(
+            loc, loc.path + POLICY, title, notices[loc.code][0], alternate_links(locales, POLICY),
+            language_switcher(loc, locales, POLICY), body, loc.code in RTL, privacy_path="/privacy/")
+
+
 def output_files(locales):
     files = dict(primary_files(locales))
+    files.update(localized_policies(locales, (ROOT / POLICY / "index.html").read_text()))
     suite_slugs = {path[1:] for _, path in PRODUCTS[1:]} | set(suite.CATALOGS)
     sitemap = files[ROOT / "sitemap.xml"].split("<!-- BEGIN localized homepages -->")[0]
     slugs = re.findall(r"<loc>https://synapseworks.org/([^<]*)</loc>", sitemap)
@@ -253,7 +291,7 @@ def output_files(locales):
         html = files.get(path) or path.read_text()
         if 'id="languages"' in html and "<!-- BEGIN suite languages -->" not in html:
             continue
-        if slug in suite_slugs or slug == "human-translator/":
+        if slug in suite_slugs or slug in {"human-translator/", POLICY}:
             html = header_block(html, "suite alternates", alternate_links(locales, slug), "</head>")
             menu = language_switcher(locales[0], locales, slug)
         elif slug in scanner.GUIDES:
