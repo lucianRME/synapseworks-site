@@ -6,7 +6,11 @@ The [RME: Private PDF Scanner Privacy Policy](https://synapseworks.org/rme-pdf-s
 
 Scans, imported pages, OCR, and searchable-PDF content are processed on the device. When you choose **Save to RME**, pages, thumbnails, metadata, and OCR text you have generated can remain in an app-private local library. RME has no document backend, proprietary cloud storage or sync, account system, advertising, or RME-operated tracking or analytics service. It does not send library content to an RME server.
 
-An unsaved active session is temporary. In version 1.8.0, deleting a saved document moves it to the Recycle bin and removes it from active search. Documents and their data stay in the app-private bin until you restore them, permanently delete them, empty the bin, or remove the app’s data. New portable backups exclude the bin and can optionally be encrypted with a password. Permanent deletion leaves imported source files, exports and existing backups alone. Android automatic backup and device transfer are disabled for private app data.
+In 1.9.0, optional draft recovery keeps one unfinished scan in private storage on this device. It is off by default. Saving to the library, discarding the draft or turning recovery off removes the draft. Drafts are excluded from backups and automatic filing.
+
+Optional automatic filing writes additional PDFs of new camera scans to a Downloads folder outside app lock. Apps with access to that folder can read them. Computer delivery needs separate approval in RME Sync. Pausing delivery leaves phone copies enabled. Stop phone copies separately in Scanner and delete any existing files manually.
+
+Deleting a saved document moves it to the Recycle bin and removes it from active search. Documents and their data stay in the app-private bin until you restore them, permanently delete them, empty the bin, or remove the app’s data. New portable backups exclude the bin and can optionally be encrypted with a password. Permanent deletion leaves imported source files, exports and existing backups alone. Android automatic backup and device transfer are disabled for private app data.
 
 ## Android and outside services
 
@@ -21,7 +25,7 @@ Read the official [ML Kit data-disclosure guidance](https://developers.google.co
 
 ## Optional Google Play features
 
-In the Google Play edition of 1.8.0, open More → Offline languages to choose a language and confirm the download. Google Play supplies the Romanian, Irish or shared multilingual pack. Play uses device metadata and the app version to deliver compatible packs and maintain them after updates. Google says it encrypts this data and deletes it after a fixed retention period. A download request identifies the pack. It contains no scanned pages, OCR text or translation drafts.
+In the Google Play edition, open More → Offline languages to choose a language and confirm the download. Google Play supplies the Romanian, Irish or shared multilingual pack. Play uses device metadata and the app version to deliver compatible packs and maintain them after updates. Google says it encrypts this data and deletes it after a fixed retention period. A download request identifies the pack. It contains no scanned pages, OCR text or translation drafts.
 
 RME verifies each pack before installing it in private storage excluded from automatic backup. Translation runs on your device after installation. You can remove a pack in Offline languages. Removing the shared pack removes all its languages. Removing a pack leaves your saved documents and exports in place.
 

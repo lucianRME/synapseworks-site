@@ -34,3 +34,38 @@ test('the Romanian Scanner walkthrough links both guides and the editable homepa
     assert.ok(sitemap.includes('<loc>https://synapseworks.org/' + path + '</loc>'));
   }
 });
+
+test('all Scanner, homepage and catalogue versions agree with the release notes', () => {
+  const product = read('rme-pdf-scanner/index.html');
+  const app = JSON.parse(product.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.match(app.softwareVersion, /^\d+\.\d+\.\d+$/);
+  assert.equal(app.releaseNotes, 'https://github.com/lucianRME/rme-pdf-scanner/releases/tag/v' + app.softwareVersion);
+  for (const locale of locales) {
+    const prefix = locale === 'en' ? '' : locale.toLowerCase() + '/';
+    for (const route of ['', 'products/', 'rme-pdf-scanner/']) {
+      const file = prefix + route + 'index.html';
+      const page = read(file);
+      assert.ok(page.includes(app.softwareVersion), file);
+      if (route === 'rme-pdf-scanner/') {
+        assert.ok(page.includes('href="' + app.releaseNotes + '"'), file);
+        if (locale !== 'en') assert.match(page, /class="scanner-release">.*<\/a> [^<]+<\/p>/);
+      }
+    }
+  }
+});
+
+test('each linked Scanner answer exists in its category and FAQ counts agree', () => {
+  const page = read('faq/rme-pdf-scanner/index.html');
+  const counts = new Map([...page.matchAll(/data-category-link="([^"]+)".*?class="category-count">(\d+)/g)]
+    .map(([, category, count]) => [category, Number(count)]));
+  const links = new Set();
+  for (const [, category, content] of page.matchAll(/class="faq-category" data-category="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)) {
+    const items = [...content.matchAll(/<details id="([^"]+)" class="faq-item">/g)];
+    assert.equal(items.length, counts.get(category), category);
+    for (const [, id] of items) links.add('?category=' + category + '#' + id);
+  }
+  assert.equal(links.size, counts.get('all'));
+  for (const [, anchor] of read('rme-pdf-scanner/index.html').matchAll(/href="\/faq\/rme-pdf-scanner\/(\?[^"]+)"/g)) {
+    assert.ok(links.has(anchor), anchor);
+  }
+});

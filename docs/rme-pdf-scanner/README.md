@@ -2,7 +2,7 @@
 
 RME: Private PDF Scanner is an open-source, privacy-first Android document scanner published by SynapseWorks. It was formerly known as PageHarbor.
 
-> **Current product:** Latest stable release. [Get RME on Google Play](https://play.google.com/store/apps/details?id=org.synapseworks.pageharbor&utm_source=synapseworks&utm_medium=website&utm_campaign=rme_product). [View the latest stable release](https://github.com/lucianRME/rme-pdf-scanner/releases/latest).
+> **[RME 1.9.0](https://github.com/lucianRME/rme-pdf-scanner/releases/tag/v1.9.0)** · 16 December 2026. [Get RME on Google Play](https://play.google.com/store/apps/details?id=org.synapseworks.pageharbor&utm_source=synapseworks&utm_medium=website&utm_campaign=rme_product). [View the latest stable release](https://github.com/lucianRME/rme-pdf-scanner/releases/latest).
 
 ## Start here
 
@@ -11,6 +11,14 @@ RME: Private PDF Scanner is an open-source, privacy-first Android document scann
 - [Privacy and data handling](privacy.md)
 - [RME: Private PDF Scanner product page](https://synapseworks.org/rme-pdf-scanner/)
 - [RME: Private PDF Scanner privacy policy](https://synapseworks.org/rme-pdf-scanner/privacy/)
+
+## New in 1.9.0
+
+- Start a document, receipt or ID scan from a launcher shortcut or the resizable RME Scan widget.
+- Opt in to draft recovery to resume one unfinished scan on this device.
+- Search a scan offline and redact selected matches in an image-only PDF copy.
+- Jump to matching passages, set document reminders and assemble PDF packets.
+- Choose whether to file extra PDFs in Downloads. Computer delivery needs separate approval in RME Sync.
 
 ## At a glance
 

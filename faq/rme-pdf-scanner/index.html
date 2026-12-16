@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RME: Private PDF Scanner FAQ | SynapseWorks</title>
-  <meta name="description" content="Help with every major RME: Private PDF Scanner feature: scanning, OCR, folders, searchable PDFs, upload limits, redaction, card copies, migration and backups.">
+  <meta name="description" content="Learn how to resume scans, search and redact text, use the RME Scan widget, manage phone copies and back up your Android document library.">
   <link rel="canonical" href="https://synapseworks.org/faq/rme-pdf-scanner/">
   <meta property="og:site_name" content="SynapseWorks">
   <meta property="og:title" content="RME: Private PDF Scanner FAQ | SynapseWorks">
@@ -19,7 +19,7 @@
   <meta name="twitter:image" content="https://synapseworks.org/rme-pdf-scanner/og.png">
   <link rel="stylesheet" href="/styles.css?v=20261020-products-menu">
   <link rel="stylesheet" href="./faq.css?v=20261020-shell">
-  <script src="./faq.js?v=180-answers" defer></script>
+  <script src="./faq.js?v=190-answers" defer></script>
   <script src="/site-navigation.js?v=20261020" defer></script>
   <link rel="stylesheet" href="/site-shell.css?v=20261020-secondary">
   <link rel="stylesheet" href="/site-languages.css?v=2">
@@ -135,17 +135,17 @@
       <aside class="category-sidebar">
         <h2 id="categories-title">Browse by topic</h2>
         <nav class="category-links" aria-labelledby="categories-title">
-          <a href="?category=all#faq-browser" data-category-link="all">All questions <span class="category-count">118</span></a>
-<a href="?category=getting-started#heading-getting-started" data-category-link="getting-started">Getting started <span class="category-count">8</span></a>
-<a href="?category=scanning#heading-scanning" data-category-link="scanning">Scanning &amp; quality <span class="category-count">9</span></a>
+          <a href="?category=all#faq-browser" data-category-link="all">All questions <span class="category-count">122</span></a>
+<a href="?category=getting-started#heading-getting-started" data-category-link="getting-started">Getting started <span class="category-count">9</span></a>
+<a href="?category=scanning#heading-scanning" data-category-link="scanning">Scanning &amp; quality <span class="category-count">10</span></a>
 <a href="?category=import-migration#heading-import-migration" data-category-link="import-migration">Import &amp; migration <span class="category-count">9</span></a>
 <a href="?category=page-editing#heading-page-editing" data-category-link="page-editing">Pages &amp; filters <span class="category-count">7</span></a>
 <a href="?category=ocr#heading-ocr" data-category-link="ocr">OCR &amp; searchable text <span class="category-count">14</span></a>
 <a href="?category=library#heading-library" data-category-link="library">Library, folders &amp; search <span class="category-count">10</span></a>
-<a href="?category=export-sharing#heading-export-sharing" data-category-link="export-sharing">Export, sharing &amp; computers <span class="category-count">9</span></a>
+<a href="?category=export-sharing#heading-export-sharing" data-category-link="export-sharing">Export, sharing &amp; computers <span class="category-count">10</span></a>
 <a href="?category=pdf-tools#heading-pdf-tools" data-category-link="pdf-tools">Merge, split &amp; PDF tools <span class="category-count">7</span></a>
 <a href="?category=upload-limits#heading-upload-limits" data-category-link="upload-limits">Fit Upload Limit <span class="category-count">7</span></a>
-<a href="?category=share-safe#heading-share-safe" data-category-link="share-safe">Share-Safe &amp; redaction <span class="category-count">9</span></a>
+<a href="?category=share-safe#heading-share-safe" data-category-link="share-safe">Share-Safe &amp; redaction <span class="category-count">10</span></a>
 <a href="?category=card-copy#heading-card-copy" data-category-link="card-copy">Two-sided card copy <span class="category-count">6</span></a>
 <a href="?category=backup#heading-backup" data-category-link="backup">Backup &amp; new phone <span class="category-count">10</span></a>
 <a href="?category=privacy-security#heading-privacy-security" data-category-link="privacy-security">Privacy &amp; app lock <span class="category-count">8</span></a>
@@ -154,7 +154,7 @@
       </aside>
       <div class="faq-results">
         <div class="results-toolbar" hidden>
-          <p id="result-count" role="status" aria-live="polite" aria-atomic="true">118 questions</p>
+          <p id="result-count" role="status" aria-live="polite" aria-atomic="true">122 questions</p>
           <div class="disclosure-actions"><button type="button" id="expand-all">Expand answers</button><button type="button" id="collapse-all">Collapse answers</button></div>
         </div>
         <div id="no-results" class="empty-state" hidden>
@@ -184,6 +184,10 @@
             <summary>How do I create and keep my first document?</summary>
             <div class="answer"><p>Choose <strong>Scan</strong> for paper or <strong>Import</strong> for a PDF or photo. Review the pages, then choose <strong>Save to RME</strong> to keep them in your library. To also save a PDF outside RME, choose <strong>Export PDF</strong> and pick a destination.</p><a class="question-link" href="?category=getting-started#first-document" aria-label="Direct link: How do I create and keep my first document?">Link to this answer <span aria-hidden="true">↗</span></a></div>
           </details>
+          <details id="recover-scan" class="faq-item">
+            <summary>How do I resume an unfinished scan?</summary>
+            <div class="answer"><p>Before you scan, turn on <strong>More → Recover unfinished scans</strong>. It is off by default. RME keeps one draft in private storage on this device. Reopen RME, unlock it if prompted and tap <strong>Resume</strong>. You may lose changes made after the last completed save point. Saving to the library, discarding the draft or turning off recovery removes the draft. Backups exclude it.</p><a class="question-link" href="?category=getting-started#recover-scan" aria-label="Link to How do I resume an unfinished scan?">Link to this answer <span aria-hidden="true">↗</span></a></div>
+          </details>
           <details id="save-vs-export" class="faq-item">
             <summary>What is the difference between Save to RME and Export PDF?</summary>
             <div class="answer"><p><strong>Save to RME</strong> keeps an editable document in your local library. When you reopen a saved document, use <strong>Save changes</strong> to keep later edits. <strong>Export PDF</strong> writes a separate PDF to the location you choose in Android. Use both if you want a library document and a file you can send.</p><a class="question-link" href="?category=getting-started#save-vs-export" aria-label="Direct link: What is the difference between Save to RME and Export PDF?">Link to this answer <span aria-hidden="true">↗</span></a></div>
@@ -199,6 +203,10 @@
         </section>
         <section class="faq-category" data-category="scanning" aria-labelledby="heading-scanning">
           <div class="category-heading"><h2 id="heading-scanning">Scanning &amp; quality</h2><p>Capture paper, review edges and improve readability.</p></div>
+          <details id="scan-shortcuts" class="faq-item">
+            <summary>Can I start a scan from my home screen?</summary>
+            <div class="answer"><p>Long-press the RME icon and choose a document, receipt or ID scan. On supported Android launchers, you can also add the <strong>RME Scan</strong> widget from the widget picker and resize it to fit your home screen.</p><a class="question-link" href="?category=scanning#scan-shortcuts" aria-label="Link to Can I start a scan from my home screen?">Link to this answer <span aria-hidden="true">↗</span></a></div>
+          </details>
           <details id="scan-paper" class="faq-item">
             <summary>How do I scan a paper document?</summary>
             <div class="answer"><p>Tap Scan, choose Document and photograph the page. Review the crop and orientation before saving. Choose Book for an open spread, ID for a two-sided card, or batch capture for several pages.</p><a class="question-link" href="?category=scanning#scan-paper" aria-label="Direct link: How do I scan a paper document?">Link to this answer <span aria-hidden="true">↗</span></a></div>
@@ -268,7 +276,7 @@
           </details>
           <details id="import-rejected" class="faq-item">
             <summary>Why is an imported file rejected?</summary>
-            <div class="answer"><p>If version <strong>1.7.2</strong> shows “A selected file is too large to import safely” for an ordinary camera photo, <strong>update to 1.8.0 or later through your existing installation channel and retry the original photo</strong>. The fix was verified with 13 MP and 48 MP photos on a Samsung Galaxy S25 Ultra. <a href="https://github.com/lucianRME/rme-pdf-scanner/issues/6">See issue #6</a>.</p><p>Size and memory safeguards still apply. If the import still fails, check the file format, free storage and whether Android’s picker can open the file. A damaged file or a password-protected PDF can also be refused.</p><a class="question-link" href="?category=import-migration#import-rejected" aria-label="Direct link: Why is an imported file rejected?">Link to this answer <span aria-hidden="true">↗</span></a></div>
+            <div class="answer"><p>If version <strong>1.7.2</strong> shows “A selected file is too large to import safely” for an ordinary camera photo, <strong>update to the latest version through your existing installation channel and retry the original photo</strong>. The fix was verified with 13 MP and 48 MP photos on a Samsung Galaxy S25 Ultra. <a href="https://github.com/lucianRME/rme-pdf-scanner/issues/6">See issue #6</a>.</p><p>Size and memory safeguards still apply. If the import still fails, check the file format, free storage and whether Android’s picker can open the file. A damaged file or a password-protected PDF can also be refused.</p><a class="question-link" href="?category=import-migration#import-rejected" aria-label="Direct link: Why is an imported file rejected?">Link to this answer <span aria-hidden="true">↗</span></a></div>
           </details>
           <details id="import-originals" class="faq-item">
             <summary>Will importing or deleting a document in RME delete my original file?</summary>
@@ -424,11 +432,15 @@
           </details>
           <details id="send-computer" class="faq-item">
             <summary>How can I send a PDF to my PC or Mac?</summary>
-            <div class="answer"><p>Export the PDF and use a transfer method available on your devices, such as Android sharing with a compatible nearby-transfer app, Bluetooth where supported, a USB file transfer or a storage provider you choose. RME does not currently include its own desktop companion or computer sync service.</p><a class="question-link" href="?category=export-sharing#send-computer" aria-label="Direct link: How can I send a PDF to my PC or Mac?">Link to this answer <span aria-hidden="true">↗</span></a></div>
+            <div class="answer"><p>With a compatible RME Sync companion installed, choose <strong>Send to computer</strong> to open the selected PDF in Sync. Review the destination there. You can also export the PDF and transfer it by USB or choose a receiving app from Android’s share menu.</p><a class="question-link" href="?category=export-sharing#send-computer" aria-label="Direct link: How can I send a PDF to my PC or Mac?">Link to this answer <span aria-hidden="true">↗</span></a></div>
+          </details>
+          <details id="automatic-filing" class="faq-item">
+            <summary>Can I save an extra PDF of each new scan to my phone?</summary>
+            <div class="answer"><p>On Android 10 or later, open <strong>More → Automatic filing</strong>, choose a dedicated Downloads subfolder and confirm <strong>Turn on phone copies</strong>. This is off by default. RME saves an extra PDF when you save a new camera-only scan to your library. Imports, edits and drafts are excluded. These files are outside app lock and accessible to other apps with folder access. Phone copies continue before pairing and while computer delivery is paused. Choose <strong>Stop creating phone copies</strong> to stop future copies. Delete existing files separately.</p><a class="question-link" href="?category=export-sharing#automatic-filing" aria-label="Link to Can I save an extra PDF of each new scan to my phone?">Link to this answer <span aria-hidden="true">↗</span></a></div>
           </details>
           <details id="automatic-computer-sync" class="faq-item">
             <summary>Does RME automatically sync with a computer or cloud folder?</summary>
-            <div class="answer"><p>No built-in automatic computer or cloud synchronization is available in the current app. Saving or sharing to an outside provider is a user-initiated export; any later synchronization is performed by that provider or a separate app under its own settings and policies.</p><a class="question-link" href="?category=export-sharing#automatic-computer-sync" aria-label="Direct link: Does RME automatically sync with a computer or cloud folder?">Link to this answer <span aria-hidden="true">↗</span></a></div>
+            <div class="answer"><p>Computer delivery is optional. To send new scans automatically, enable <a href="?category=export-sharing#automatic-filing">phone copies</a> in Scanner, then approve the folder, paired computer and delivery separately in RME Sync. Pause or revoke computer delivery in Sync. Stopping phone copies in Scanner leaves existing files and queued transfers in place. RME has no cloud document server.</p><a class="question-link" href="?category=export-sharing#automatic-computer-sync" aria-label="Direct link: Does RME automatically sync with a computer or cloud folder?">Link to this answer <span aria-hidden="true">↗</span></a></div>
           </details>
           <details id="export-library" class="faq-item">
             <summary>Can I export my whole library as ordinary PDF files?</summary>
@@ -515,6 +527,10 @@
             <summary>What does Share-Safe do?</summary>
             <div class="answer"><p>Share-Safe prepares a separate PDF copy with optional destructive blackout redaction, a purpose/date watermark and a file-size limit. Choose the workflow that fits your task, such as a portal upload, an ID copy, email or archive, and inspect the final preview.</p><a class="question-link" href="?category=share-safe#share-safe-purpose" aria-label="Direct link: What does Share-Safe do?">Link to this answer <span aria-hidden="true">↗</span></a></div>
           </details>
+          <details id="search-and-redact" class="faq-item">
+            <summary>Can I find a name and hide only some matches?</summary>
+            <div class="answer"><p>Open the document and choose <strong>More → Search and redact → Run offline OCR</strong>. Search for the name and select only the occurrences you want to hide. Tap <strong>Preview redactions</strong>. OCR can miss text, so check every page and cover any missed details manually. Make sure adjacent words are readable. Tap <strong>Create redacted copy</strong> and inspect the new image-only PDF before sharing it. Your original stays intact.</p><a class="question-link" href="?category=share-safe#search-and-redact" aria-label="Link to Can I find a name and hide only some matches?">Link to this answer <span aria-hidden="true">↗</span></a></div>
+          </details>
           <details id="redact-information" class="faq-item">
             <summary>How do I black out sensitive information?</summary>
             <div class="answer"><p>Open Share-Safe, add blackout regions over the details you want to remove and review each affected page. Adjust the regions carefully, then prepare the copy. The redactions are flattened destructively into the prepared output; your saved source document remains separate.</p><a class="question-link" href="?category=share-safe#redact-information" aria-label="Direct link: How do I black out sensitive information?">Link to this answer <span aria-hidden="true">↗</span></a></div>
@@ -587,7 +603,7 @@
           </details>
           <details id="backup-preferences" class="faq-item">
             <summary>Does a backup include app lock and all app settings?</summary>
-            <div class="answer"><p>No. The portable format does not include app-lock credentials or settings, general preferences, caches or an unsaved active session. Thumbnails and search indexes are rebuilt during restore. Configure security and preferences on the destination device as needed.</p><a class="question-link" href="?category=backup#backup-preferences" aria-label="Direct link: Does a backup include app lock and all app settings?">Link to this answer <span aria-hidden="true">↗</span></a></div>
+            <div class="answer"><p>No. The portable format does not include app-lock credentials or settings, general preferences, caches, unsaved work or recovery drafts. Thumbnails and search indexes are rebuilt during restore. Configure security and preferences on the destination device as needed.</p><a class="question-link" href="?category=backup#backup-preferences" aria-label="Direct link: Does a backup include app lock and all app settings?">Link to this answer <span aria-hidden="true">↗</span></a></div>
           </details>
           <details id="backup-vs-export" class="faq-item">
             <summary>Should I use Export library or a portable backup?</summary>

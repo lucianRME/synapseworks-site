@@ -8,7 +8,7 @@ Choose **Scan** for the built-in camera. RME asks for camera permission when you
 
 **Optional Google auto scan in Tools**
 
-- Capture pages through Google ML Kit Document Scanner. The scanner owns the camera interaction; RME does not request camera permission directly.
+- Capture pages through Google ML Kit Document Scanner. Google Play services handles camera access for this option. RME requests camera permission separately for its own camera.
 
 **Import existing files**
 
@@ -17,13 +17,27 @@ Choose **Scan** for the built-in camera. RME asks for camera permission when you
 
 The optional Google scanner supports up to 20 pages per scan; ordinary file import and migration can preserve longer documents within RME's safety limits. You can review, reorder, rotate, remove, add, and filter pages before saving or export. PDF import uses temporary app-private copies and rendered pages during preparation.
 
+## Resume an interrupted scan
+
+Enable **More → Recover unfinished scans** before you start. Reopen the app and tap **Resume** to pick up from the last completed save point. Choose **Save to RME** for a new library document or **Save changes** when editing a saved document. **Export PDF** creates a separate copy.
+
 ## Save and organize locally
 
 **Save to RME** keeps a private copy of pages, source assets required for portability, thumbnails, document metadata, recognized text, and saved corrections. Saved documents can be reopened, renamed, moved into folders or subfolders, searched across the full library, sorted, and edited. Merge saved documents in a chosen order, or extract or move selected pages to make a new document. Deleting RME's copy does not delete an imported source file.
 
 RME does not upload this library to an RME server or provide proprietary cloud sync. Android automatic backup and device transfer are disabled for app-private data. A separate user-initiated portable backup can preserve the complete library, can be password-encrypted, and can be restored on another phone through files you select with Android's system picker.
 
+Set a local reminder for a document, jump directly to a search match or assemble a separate PDF packet.
+
+## Choose where extra copies go
+
+On Android 10 or later, **More → Automatic filing** lets you choose a Downloads subfolder. Confirm **Turn on phone copies** to file an extra PDF when you save a new camera-only scan. These files are outside app lock. Phone copies continue even if computer delivery is paused. Use **Stop creating phone copies** to stop future copies and remove existing ones manually.
+
+Use **Send to computer** for a single PDF with a compatible RME Sync companion. Approve a folder, computer and transfer separately in Sync for ongoing delivery.
+
 ## Create outputs
+
+With **Search and redact**, run offline OCR and select the individual occurrences to hide. Check each page for missed text and adjacent content. Add manual blackouts if needed, then create and inspect the image-only PDF copy. Your original stays unchanged.
 
 | Output | Where it is prepared | How it leaves RME: Private PDF Scanner |
 | --- | --- | --- |

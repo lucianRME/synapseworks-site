@@ -91,6 +91,7 @@ def localized_home(locale, locales, copy, human_description, donate_label):
         destination = locale.path + destination[1:]
         actions = ""
         if destination == locale.path + scanner.PRODUCT:
+            name = f"{name} {scanner.VERSION}"
             actions = (f'<div class="scanner-actions">{scanner.install_action(copy)} '
                        f'<a href="{destination}#demo">{copy.walkthrough}</a></div>')
         cards.append(f'''          <article class="product-card">

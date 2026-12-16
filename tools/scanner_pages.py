@@ -6,9 +6,11 @@ from typing import NamedTuple
 BASE = Path(__file__).resolve().parents[1]
 SITE = "https://synapseworks.org"
 PRODUCT = "rme-pdf-scanner/"
+VERSION = "1.9.0"
+RELEASE = f"https://github.com/lucianRME/rme-pdf-scanner/releases/tag/v{VERSION}"
 ASSETS = "/assets/products/scanner-demo/"
 PLAY = ("https://play.google.com/store/apps/details?id=org.synapseworks.pageharbor"
-        "&amp;utm_source=synapseworks&amp;utm_medium=website&amp;utm_campaign=rme_product")
+        "&amp;referrer=utm_source%3Dsynapseworks%26utm_medium%3Dwebsite%26utm_campaign%3Drme_190")
 
 
 class ScannerCopy(NamedTuple):
@@ -18,6 +20,7 @@ class ScannerCopy(NamedTuple):
     review: str
     search: str
     sample: str
+    highlight: str
 
 
 def load_copy():
@@ -78,7 +81,9 @@ GUIDES = {
 
 def romanian_details():
     return """<section class="scanner-guide"><h2>Ce mai poți face cu o scanare</h2>
-      <ul><li><strong>Cărți.</strong> Fotografiază cartea deschisă și separă cele două pagini.</li>
+      <ul><li><strong>Scanări întrerupte.</strong> Activează opțiunea de recuperare a scanărilor neterminate pentru a putea relua o scanare de la ultima salvare automată pe acest telefon.</li>
+        <li><strong>Acces rapid.</strong> Adaugă widgetul RME Scan pe ecranul de pornire pentru a scana documente, bonuri sau acte de identitate.</li>
+        <li><strong>Cărți.</strong> Fotografiază cartea deschisă și separă cele două pagini.</li>
         <li><strong>Copii după acte.</strong> Așază fața și verso pe aceeași pagină și acoperă definitiv datele sensibile în copia pe care o trimiți.</li>
         <li><strong>Tabele.</strong> Verifică textul recunoscut și exportă tabelul în format CSV pentru a-l deschide într-o foaie de calcul.</li></ul>
       <h2>Ce rămâne pe telefon?</h2>
@@ -137,6 +142,7 @@ def product_page(locale, copy, alternates, menu, rtl):
     description = escape(locale.scanner)
     body = f'''    <section class="page-intro"><p class="eyebrow">Android</p>
       <h1>{title}</h1><p class="lede">{description}</p>
+      <p class="scanner-release"><a href="{RELEASE}" hreflang="en"><bdi>RME {VERSION} · GitHub</bdi></a> {copy.highlight}</p>
       <div class="scanner-actions">{install_action(copy)} <a href="#demo">{copy.walkthrough}</a></div>
     </section>
     {demo(copy)}
