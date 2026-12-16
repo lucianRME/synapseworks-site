@@ -69,3 +69,16 @@ test('each linked Scanner answer exists in its category and FAQ counts agree', (
     assert.ok(links.has(anchor), anchor);
   }
 });
+
+test('each Scanner page offers one localized link to star the source repository', () => {
+  const labels = new Map(read('locales/scanner.tsv').trim().split('\n').slice(1).map(row => {
+    const fields = row.split('|');
+    return [fields[0], fields.at(-1)];
+  }));
+  for (const locale of locales) {
+    const prefix = locale === 'en' ? '' : locale.toLowerCase() + '/';
+    const page = read(prefix + 'rme-pdf-scanner/index.html');
+    const links = [...page.matchAll(/<a [^>]*href="https:\/\/github\.com\/lucianRME\/rme-pdf-scanner"[^>]*><span aria-hidden="true">☆<\/span> ([^<]+)<\/a>/g)];
+    assert.deepEqual(links.map(match => match[1]), [labels.get(locale)], locale);
+  }
+});

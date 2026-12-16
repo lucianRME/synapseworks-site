@@ -8,6 +8,8 @@
 .scan-demo .sample { display: inline-flex; align-items: center; min-height: 44px; color: #075e59; font-weight: 600; }
 .scanner-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-block: 1rem; }
 .scanner-actions a { overflow-wrap: anywhere; }
+.scanner-actions .scanner-star { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; max-width: 100%; padding-inline: .8rem; border: 1px solid currentColor; border-radius: .6rem; color: #075e59; font-weight: 600; box-sizing: border-box; }
+.scanner-star span { font-size: 1.2em; }
 .scanner-guide { max-width: 70ch; padding-block: 1.5rem; }
 .scanner-guide p, .scanner-guide li { margin-block: .7rem; }
 @media(max-width:720px) { .scan-steps {grid-template-columns: 1fr;} .scan-steps img {height: min(105vw,24rem);} }

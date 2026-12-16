@@ -21,6 +21,7 @@ class ScannerCopy(NamedTuple):
     search: str
     sample: str
     highlight: str
+    star: str
 
 
 def load_copy():
@@ -143,7 +144,8 @@ def product_page(locale, copy, alternates, menu, rtl):
     body = f'''    <section class="page-intro"><p class="eyebrow">Android</p>
       <h1>{title}</h1><p class="lede">{description}</p>
       <p class="scanner-release"><a href="{RELEASE}" hreflang="en"><bdi>RME {VERSION} · GitHub</bdi></a> {copy.highlight}</p>
-      <div class="scanner-actions">{install_action(copy)} <a href="#demo">{copy.walkthrough}</a></div>
+      <div class="scanner-actions">{install_action(copy)} <a href="#demo">{copy.walkthrough}</a>
+        <a class="scanner-star" href="https://github.com/lucianRME/rme-pdf-scanner" hreflang="en"><span aria-hidden="true">☆</span> {copy.star}</a></div>
     </section>
     {demo(copy)}
     {romanian_details() + guide_links() if locale.code == "ro" else ""}
