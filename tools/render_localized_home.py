@@ -7,6 +7,7 @@ from typing import NamedTuple
 
 import scanner_pages as scanner
 import suite_pages as suite
+import sync_page as sync
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://synapseworks.org"
@@ -80,7 +81,7 @@ def language_switcher(current, locales, suffix=""):
     </details>'''
 
 
-def localized_home(locale, locales, copy, human_description, donate_label):
+def localized_home(locale, locales, copy, human_description, donate_label, sync_copy):
     code = locale.code
     direction = "rtl" if code in RTL else "ltr"
     title = f"SynapseWorks | {escape(locale.headline)}"
@@ -98,6 +99,7 @@ def localized_home(locale, locales, copy, human_description, donate_label):
             <h3 class="product-name"><a href="{destination}" hreflang="{link_language}" lang="en" dir="ltr">{name}</a></h3>
             <p class="product-description">{escape(text)}</p>{actions}
           </article>''')
+    cards.insert(1, sync.catalog_entry(locale, sync_copy, 3))
     cards.append(f'<article class="product-card"><h3 class="product-name"><a href="{locale.path}human-translator/">'
                  f'Human Translator</a></h3><p class="product-description">{human_description}</p></article>')
     return f'''<!DOCTYPE html>
@@ -176,6 +178,7 @@ def update_block(document, name, content):
 
 def primary_files(locales):
     details = suite.read_copy(ROOT, locales)
+    sync_copy = suite.read_copy(ROOT, locales, "sync.tsv", fields=9)
     human = suite.read_copy(ROOT, locales, "human-translator.tsv", fields=5)
     donations = suite.read_copy(ROOT, locales, "donate.tsv", fields=6)
     english_tool = (ROOT / "human-translator/index.html").read_text()
@@ -195,8 +198,14 @@ def primary_files(locales):
     entries += "".join(f"\n  <url><loc>{ORIGIN}{loc.path}{suite.DONATE}</loc></url>" for loc in locales[1:])
     entries += "".join(f"\n  <url><loc>{ORIGIN}{loc.path}{POLICY}</loc></url>" for loc in locales[1:])
     entries += "".join(f"\n  <url><loc>{ORIGIN}{loc.path}{SYNC_POLICY}</loc></url>" for loc in locales[1:])
+    entries += "".join(f"\n  <url><loc>{ORIGIN}{loc.path}{sync.PRODUCT}</loc></url>" for loc in locales[1:])
     yield sitemap, update_block(sitemap.read_text(), "localized homepages", entries)
     product_links = alternate_links(locales, scanner.PRODUCT)
+    sync_links = alternate_links(locales, sync.PRODUCT)
+    for locale in locales:
+        yield ROOT / locale.path.strip("/") / sync.PRODUCT / "index.html", sync.page(
+            locale, sync_copy[locale.code], copies[locale.code].walkthrough, sync_links,
+            language_switcher(locale, locales, sync.PRODUCT), locale.code in RTL, ORIGIN)
     donation_links = alternate_links(locales, suite.DONATE)
     for locale in locales:
         yield ROOT / locale.path.strip("/") / suite.DONATE / "index.html", suite.donation_page(
@@ -220,7 +229,7 @@ def primary_files(locales):
     for locale in locales[1:]:
         folder = ROOT / locale.path.strip("/")
         yield folder / "index.html", localized_home(
-            locale, locales, copies[locale.code], human[locale.code][0], donations[locale.code][-1])
+            locale, locales, copies[locale.code], human[locale.code][0], donations[locale.code][-1], sync_copy[locale.code])
         yield folder / "human-translator/index.html", suite.human_page(
             locale, human[locale.code], english_tool, alternate_links(locales, "human-translator/"),
             language_switcher(locale, locales, "human-translator/"), locale.code in RTL)
@@ -229,6 +238,7 @@ def primary_files(locales):
                 locale, slug, PRODUCTS, details[locale.code], alternate_links(locales, slug),
                 language_switcher(locale, locales, slug), locale.code in RTL)
             if slug == "products/":
+                html = html.replace('</article>', '</article>' + sync.catalog_entry(locale, sync_copy[locale.code], 2), 1)
                 card = (f'<article class="product-card"><h2><a href="{locale.path}human-translator/">Human Translator</a></h2>'
                         f'<p>{human[locale.code][0]}</p></article>')
                 html = html.replace('</article></div>', '</article>' + card + '</div>', 1)

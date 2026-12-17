@@ -8,7 +8,7 @@ const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8'
 const locales = read('locales/home.tsv').trim().split('\n').slice(1).map(row => row.split('|')[0]);
 const base = 'https://synapseworks.org';
 const prefix = lang => lang === 'en' ? '/' : '/' + lang.toLowerCase() + '/';
-const products = ['rme-pdf-scanner/', 'products/submit-guard/', 'apps/decision-register/', 'apps/synapse/', 'human-translator/'];
+const products = ['rme-pdf-scanner/', 'rme-sync/', 'products/submit-guard/', 'apps/decision-register/', 'apps/synapse/', 'human-translator/'];
 const routes = [...products, 'products/', 'products/browser-tools/', 'products/jira-apps/', 'donate/'];
 const sitemap = read('sitemap.xml');
 
