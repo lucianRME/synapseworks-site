@@ -42,9 +42,9 @@ test('only homepages promote donations, with the same three destinations in ever
     assert.doesNotMatch(read(route + 'index.html'), payments);
   }
   const methods = [
-    'https://github.com/sponsors/lucianRME',
     'https://revolut.me/lirimie',
     'https://paypal.me/LucianIrimie',
+    'https://github.com/sponsors/lucianRME',
   ];
   const rtl = new Set(['ar', 'ckb', 'fa', 'he', 'ug', 'ur']);
   const translations = read('locales/donate.tsv').trim().split('\n').slice(1);
@@ -65,7 +65,21 @@ test('only homepages promote donations, with the same three destinations in ever
     assert.ok(html.includes('href="/privacy/"'));
     assert.ok(html.includes('content="' + base + path + '"'));
     assert.ok(html.includes('<html lang="' + locale + '" dir="' + (rtl.has(locale) ? 'rtl' : 'ltr') + '">'));
-    assert.ok(html.includes('<h1>' + title + '</h1>'));
+    const [,, greeting, story, impact, byline, coffee, suggestion, card, paypal, once,
+      github, frequency, optional, feedback] = fields;
+    assert.equal(fields.length, 16, locale);
+    assert.ok(html.includes('<title>' + title + ' | SynapseWorks</title>'), path);
+    const main = html.split('<main class="suite-main">')[1].split('</main>')[0];
+    const visible = main.replace(/<[^>]+>/g, '').replaceAll('&amp;', '&').replaceAll('&#x27;', "'");
+    for (const text of [greeting, story, impact, byline, coffee, card, paypal, once, github, frequency, optional, feedback]) {
+      assert.ok(visible.includes(text), path + ' → ' + text);
+    }
+    assert.ok(main.includes(suggestion.replace('{', '<strong>').replace('}', '</strong>')), path);
+    assert.match(suggestion, /\{[^{}]*[5٥۵৫៥][^{}]*\}/u, path);
+    assert.equal(main.match(/data-provider=/g)?.length, 3, path);
+    assert.equal(main.match(/rel="noopener noreferrer"/g)?.length, 3, path);
+    assert.ok(main.includes('href="/support/"'), path);
+    assert.doesNotMatch(main, /<form|<script|<iframe|\{[^}]+\}/i);
     const links = [...html.matchAll(/class="donation-card" href="([^"]+)"/g)];
     assert.deepEqual(links.map(match => match[1]), methods);
   }

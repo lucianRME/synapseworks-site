@@ -73,33 +73,57 @@ def page(locale, slug, products, copy, alternates, menu, rtl):
 
 
 def donation_page(locale, copy, alternates, menu, rtl):
-    title, intro, recurring, one_time, action, _ = copy
+    (title, greeting, story, impact, byline, coffee, suggestion, card, paypal, once,
+     sponsor, cadence, optional, feedback, _) = copy
+    # read_copy has already escaped all localized text. Braces mark the localized price.
+    if greeting.count("Lucian") != 1 or not re.fullmatch(r"[^{}]*\{[^{}]+\}[^{}]*", suggestion):
+        raise ValueError(f"Invalid donation greeting or amount for {locale.code}")
+    greeting = greeting.replace("Lucian", "<em><bdi>Lucian</bdi></em>")
+    suggestion = re.sub(r"\{([^{}]+)\}", r"<strong>\1</strong>", suggestion)
     methods = [
-        ("GitHub Sponsors", "https://github.com/sponsors/lucianRME", "lucianRME", "heart", recurring),
-        ("Revolut", "https://revolut.me/lirimie", "@lirimie", "wallet", one_time),
-        ("PayPal", "https://paypal.me/LucianIrimie", "LucianIrimie", "credit-card", one_time),
+        ("revolut", "https://revolut.me/lirimie", "card", card, f'{once} · <bdi dir="ltr">Lucian I (@lirimie)</bdi>'),
+        ("paypal", "https://paypal.me/LucianIrimie", "wallet", paypal, f'{once} · <bdi dir="ltr">@LucianIrimie</bdi>'),
+        ("github", "https://github.com/sponsors/lucianRME", "heart", sponsor, cadence),
     ]
     cards = []
-    for name, url, handle, icon, description in methods:
-        cards.append(f'''      <li><a class="donation-card" href="{url}" rel="noreferrer">
-        <img class="method-icon" src="/assets/navigation/{icon}.svg" alt="" width="44" height="44">
-        <h2><bdi>{name}</bdi></h2>
-        <bdi class="method-handle" dir="ltr">{handle}</bdi>
-        <p>{description}</p>
-        <span class="method-action">{action} <span aria-hidden="true">↗</span></span>
-      </a></li>''')
+    for provider, url, icon, label, description in methods:
+        cards.append(f'''          <li><a class="donation-card" href="{url}" data-provider="{provider}" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" width="24" height="24"><use href="#{icon}"/></svg>
+            <span><strong>{label}</strong><small>{description}</small></span>
+            <svg class="method-arrow" aria-hidden="true" width="18" height="18"><use href="#arrow"/></svg>
+          </a></li>''')
     content = f'''    <div class="donation-page">
-      <div class="donation-intro">
-        <h1>{title}</h1>
-        <p>{intro}</p>
-      </div>
-      <ul class="donation-methods">
+      <section class="donation-letter">
+        <h1>{greeting}</h1>
+        <p>{story}</p>
+        <p>{impact}</p>
+        <div class="donation-signature">
+          <span aria-hidden="true" dir="ltr">LI</span>
+          <div><strong><bdi>Lucian Irimie</bdi></strong><small>{byline}</small></div>
+        </div>
+      </section>
+      <section class="donation-panel" aria-labelledby="coffee-heading">
+        <div class="donation-title">
+          <h2 id="coffee-heading">{coffee}</h2>
+          <img src="/donate/coffee.svg" alt="" width="100" height="85">
+        </div>
+        <p class="donation-ask">{suggestion}</p>
+        <ul class="donation-methods">
 {chr(10).join(cards)}
-      </ul>
-    </div>'''
+        </ul>
+        <p class="donation-note">{optional}</p>
+      </section>
+    </div>
+    <p class="donation-feedback"><a href="/support/" hreflang="en">{feedback}</a></p>
+    <svg width="0" height="0" aria-hidden="true" class="donation-icons"><defs>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="card" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><rect x="1.5" y="4.5" width="21" height="15" rx="3"/><path d="M2 9.5h20M5 15.5h6"/></g></symbol>
+      <symbol id="wallet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M20 11V8H5a2 2 0 0 1 0-4h13v4M3 6v12a2 2 0 0 0 2 2h15v-4"/><path d="M22 11h-5a2.5 2.5 0 0 0 0 5h5z"/></g></symbol>
+      <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C9 18 2 14 2 8.5 2 3 9 1 12 6.5 15 1 22 3 22 8.5 22 14 15 18 12 21Z" stroke="#ad4761" stroke-width="1.8" fill="#fff1f4"/></symbol>
+    </defs></svg>'''
     return scanner_pages.document(
-        locale, locale.path + DONATE, title, intro, alternates, menu, content, rtl,
-        privacy_path="/privacy/", image="/og.svg", stylesheet="/donate/methods.css?v=1")
+        locale, locale.path + DONATE, title, impact, alternates, menu, content, rtl,
+        privacy_path="/privacy/", image="/og.svg", stylesheet="/donate/methods.css?v=2")
 
 
 def human_page(locale, copy, english, alternates, menu, rtl):

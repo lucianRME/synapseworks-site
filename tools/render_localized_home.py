@@ -180,7 +180,7 @@ def primary_files(locales):
     details = suite.read_copy(ROOT, locales)
     sync_copy = suite.read_copy(ROOT, locales, "sync.tsv", fields=9)
     human = suite.read_copy(ROOT, locales, "human-translator.tsv", fields=5)
-    donations = suite.read_copy(ROOT, locales, "donate.tsv", fields=6)
+    donations = suite.read_copy(ROOT, locales, "donate.tsv", fields=15)
     english_tool = (ROOT / "human-translator/index.html").read_text()
     suite_slugs = [path[1:] for _, path in PRODUCTS[1:]] + list(suite.CATALOGS)
     copies = scanner.load_copy()
