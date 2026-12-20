@@ -82,3 +82,14 @@ test('each Scanner page offers one localized link to star the source repository'
     assert.deepEqual(links.map(match => match[1]), [labels.get(locale)], locale);
   }
 });
+
+test('each Scanner page links the local AlternativeTo badge once before the demo', () => {
+  const badge = 'assets/awards/alternativeto.svg';
+  assert.ok(existsSync(new URL(badge, root)));
+  for (const locale of locales) {
+    const prefix = locale === 'en' ? '' : locale.toLowerCase() + '/';
+    const page = read(prefix + 'rme-pdf-scanner/index.html');
+    assert.equal(page.split('https://alternativeto.net/software/rme-pdf-scanner/about/').length, 2, locale);
+    assert.ok(page.split('id="demo"')[0].includes('src="/' + badge + '"'), locale);
+  }
+});

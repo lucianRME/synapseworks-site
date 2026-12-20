@@ -145,7 +145,8 @@ def product_page(locale, copy, alternates, menu, rtl):
       <h1>{title}</h1><p class="lede">{description}</p>
       <p class="scanner-release"><a href="{RELEASE}" hreflang="en"><bdi>RME {VERSION} · GitHub</bdi></a> {copy.highlight}</p>
       <div class="scanner-actions">{install_action(copy)} <a href="#demo">{copy.walkthrough}</a>
-        <a class="scanner-star" href="https://github.com/lucianRME/rme-pdf-scanner" hreflang="en"><span aria-hidden="true">☆</span> {copy.star}</a></div>
+        <a class="scanner-star" href="https://github.com/lucianRME/rme-pdf-scanner" hreflang="en"><span aria-hidden="true">☆</span> {copy.star}</a>
+        <a class="alternative-badge" href="https://alternativeto.net/software/rme-pdf-scanner/about/?utm_source=badge&amp;utm_medium=referral" hreflang="en" target="_blank" rel="noopener noreferrer"><img src="/assets/awards/alternativeto.svg" alt="RME: Private PDF Scanner · AlternativeTo" width="147" height="50"></a></div>
     </section>
     {demo(copy)}
     {romanian_details() + guide_links() if locale.code == "ro" else ""}
