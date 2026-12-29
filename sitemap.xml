@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://synapseworks.org/</loc></url>
-  <url><loc>https://synapseworks.org/products/</loc></url>
+  <url><loc>https://synapseworks.org/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/products/jira-apps/</loc></url>
-  <url><loc>https://synapseworks.org/rme-pdf-scanner/</loc></url>
+  <url><loc>https://synapseworks.org/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/donate/</loc></url>
-  <url><loc>https://synapseworks.org/rme-pdf-scanner/privacy/</loc></url>
+  <url><loc>https://synapseworks.org/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/rme-sync/</loc></url>
   <url><loc>https://synapseworks.org/rme-sync/privacy/</loc></url>
   <url><loc>https://synapseworks.org/private-pdf-scanner-android/</loc></url>
@@ -28,437 +28,437 @@
   <url><loc>https://synapseworks.org/faq/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/human-translator/</loc></url>
   <!-- BEGIN localized homepages -->
-  <url><loc>https://synapseworks.org/ar/</loc></url>
-  <url><loc>https://synapseworks.org/bn/</loc></url>
-  <url><loc>https://synapseworks.org/ca/</loc></url>
-  <url><loc>https://synapseworks.org/ckb/</loc></url>
-  <url><loc>https://synapseworks.org/cs/</loc></url>
-  <url><loc>https://synapseworks.org/de/</loc></url>
-  <url><loc>https://synapseworks.org/el/</loc></url>
-  <url><loc>https://synapseworks.org/es/</loc></url>
-  <url><loc>https://synapseworks.org/et/</loc></url>
-  <url><loc>https://synapseworks.org/fa/</loc></url>
-  <url><loc>https://synapseworks.org/fil/</loc></url>
-  <url><loc>https://synapseworks.org/fr/</loc></url>
-  <url><loc>https://synapseworks.org/gl/</loc></url>
-  <url><loc>https://synapseworks.org/he/</loc></url>
-  <url><loc>https://synapseworks.org/hi/</loc></url>
-  <url><loc>https://synapseworks.org/id/</loc></url>
-  <url><loc>https://synapseworks.org/it/</loc></url>
-  <url><loc>https://synapseworks.org/ja/</loc></url>
-  <url><loc>https://synapseworks.org/ka/</loc></url>
-  <url><loc>https://synapseworks.org/km/</loc></url>
-  <url><loc>https://synapseworks.org/kn/</loc></url>
-  <url><loc>https://synapseworks.org/ko/</loc></url>
-  <url><loc>https://synapseworks.org/ml/</loc></url>
-  <url><loc>https://synapseworks.org/mr/</loc></url>
-  <url><loc>https://synapseworks.org/nl/</loc></url>
-  <url><loc>https://synapseworks.org/nb/</loc></url>
-  <url><loc>https://synapseworks.org/oc/</loc></url>
-  <url><loc>https://synapseworks.org/pl/</loc></url>
-  <url><loc>https://synapseworks.org/pt-br/</loc></url>
-  <url><loc>https://synapseworks.org/pt-pt/</loc></url>
-  <url><loc>https://synapseworks.org/ru/</loc></url>
-  <url><loc>https://synapseworks.org/ro/</loc></url>
-  <url><loc>https://synapseworks.org/sk/</loc></url>
-  <url><loc>https://synapseworks.org/sr-latn/</loc></url>
-  <url><loc>https://synapseworks.org/sr-cyrl/</loc></url>
-  <url><loc>https://synapseworks.org/sv/</loc></url>
-  <url><loc>https://synapseworks.org/ta/</loc></url>
-  <url><loc>https://synapseworks.org/te/</loc></url>
-  <url><loc>https://synapseworks.org/th/</loc></url>
-  <url><loc>https://synapseworks.org/tr/</loc></url>
-  <url><loc>https://synapseworks.org/ug/</loc></url>
-  <url><loc>https://synapseworks.org/uk/</loc></url>
-  <url><loc>https://synapseworks.org/ur/</loc></url>
-  <url><loc>https://synapseworks.org/uz/</loc></url>
-  <url><loc>https://synapseworks.org/vi/</loc></url>
-  <url><loc>https://synapseworks.org/zh-cn/</loc></url>
-  <url><loc>https://synapseworks.org/zh-hk/</loc></url>
-  <url><loc>https://synapseworks.org/zh-tw/</loc></url>
-  <url><loc>https://synapseworks.org/ar/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/bn/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/ca/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/ckb/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/cs/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/de/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/el/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/es/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/et/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/fa/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/fil/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/fr/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/gl/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/he/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/hi/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/id/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/it/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/ja/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/ka/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/km/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/kn/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/ko/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/ml/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/mr/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/nl/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/nb/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/oc/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/pl/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/pt-br/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/pt-pt/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/ru/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/ro/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/sk/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/sr-latn/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/sr-cyrl/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/sv/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/ta/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/te/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/th/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/tr/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/ug/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/uk/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/ur/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/uz/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/vi/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/zh-cn/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/zh-hk/rme-pdf-scanner/</loc></url>
-  <url><loc>https://synapseworks.org/zh-tw/rme-pdf-scanner/</loc></url>
+  <url><loc>https://synapseworks.org/ar/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/bn/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/ca/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/ckb/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/cs/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/de/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/el/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/es/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/et/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/fa/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/fil/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/fr/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/gl/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/he/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/hi/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/id/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/it/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/ja/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/ka/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/km/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/kn/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/ko/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/ml/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/mr/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/nl/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/nb/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/oc/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/pl/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/pt-br/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/pt-pt/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/ru/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/ro/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/sk/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/sr-latn/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/sr-cyrl/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/sv/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/ta/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/te/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/th/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/tr/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/ug/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/uk/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/ur/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/uz/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/vi/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/zh-cn/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/zh-hk/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/zh-tw/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/ar/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/bn/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/ca/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/ckb/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/cs/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/de/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/el/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/es/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/et/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/fa/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/fil/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/fr/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/gl/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/he/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/hi/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/id/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/it/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/ja/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/ka/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/km/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/kn/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/ko/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/ml/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/mr/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/nl/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/nb/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/oc/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/pl/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/pt-br/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/pt-pt/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/ru/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/ro/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/sk/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/sr-latn/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/sr-cyrl/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/sv/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/ta/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/te/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/th/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/tr/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/ug/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/uk/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/ur/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/uz/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/vi/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/zh-cn/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/zh-hk/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/zh-tw/rme-pdf-scanner/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/ro/offline-ocr-android/</loc></url>
   <url><loc>https://synapseworks.org/ro/microsoft-lens-alternative-android/</loc></url>
   <url><loc>https://synapseworks.org/ar/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/ar/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/ar/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/ar/products/</loc></url>
+  <url><loc>https://synapseworks.org/ar/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/ar/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/ar/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/ar/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/bn/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/bn/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/bn/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/bn/products/</loc></url>
+  <url><loc>https://synapseworks.org/bn/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/bn/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/bn/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/bn/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/ca/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/ca/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/ca/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/ca/products/</loc></url>
+  <url><loc>https://synapseworks.org/ca/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/ca/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/ca/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/ca/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/ckb/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/ckb/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/ckb/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/ckb/products/</loc></url>
+  <url><loc>https://synapseworks.org/ckb/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/ckb/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/ckb/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/ckb/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/cs/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/cs/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/cs/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/cs/products/</loc></url>
+  <url><loc>https://synapseworks.org/cs/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/cs/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/cs/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/cs/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/de/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/de/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/de/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/de/products/</loc></url>
+  <url><loc>https://synapseworks.org/de/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/de/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/de/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/de/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/el/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/el/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/el/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/el/products/</loc></url>
+  <url><loc>https://synapseworks.org/el/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/el/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/el/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/el/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/es/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/es/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/es/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/es/products/</loc></url>
+  <url><loc>https://synapseworks.org/es/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/es/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/es/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/es/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/et/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/et/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/et/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/et/products/</loc></url>
+  <url><loc>https://synapseworks.org/et/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/et/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/et/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/et/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/fa/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/fa/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/fa/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/fa/products/</loc></url>
+  <url><loc>https://synapseworks.org/fa/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/fa/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/fa/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/fa/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/fil/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/fil/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/fil/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/fil/products/</loc></url>
+  <url><loc>https://synapseworks.org/fil/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/fil/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/fil/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/fil/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/fr/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/fr/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/fr/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/fr/products/</loc></url>
+  <url><loc>https://synapseworks.org/fr/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/fr/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/fr/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/fr/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/gl/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/gl/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/gl/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/gl/products/</loc></url>
+  <url><loc>https://synapseworks.org/gl/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/gl/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/gl/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/gl/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/he/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/he/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/he/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/he/products/</loc></url>
+  <url><loc>https://synapseworks.org/he/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/he/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/he/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/he/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/hi/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/hi/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/hi/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/hi/products/</loc></url>
+  <url><loc>https://synapseworks.org/hi/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/hi/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/hi/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/hi/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/id/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/id/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/id/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/id/products/</loc></url>
+  <url><loc>https://synapseworks.org/id/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/id/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/id/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/id/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/it/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/it/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/it/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/it/products/</loc></url>
+  <url><loc>https://synapseworks.org/it/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/it/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/it/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/it/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/ja/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/ja/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/ja/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/ja/products/</loc></url>
+  <url><loc>https://synapseworks.org/ja/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/ja/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/ja/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/ja/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/ka/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/ka/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/ka/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/ka/products/</loc></url>
+  <url><loc>https://synapseworks.org/ka/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/ka/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/ka/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/ka/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/km/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/km/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/km/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/km/products/</loc></url>
+  <url><loc>https://synapseworks.org/km/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/km/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/km/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/km/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/kn/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/kn/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/kn/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/kn/products/</loc></url>
+  <url><loc>https://synapseworks.org/kn/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/kn/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/kn/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/kn/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/ko/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/ko/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/ko/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/ko/products/</loc></url>
+  <url><loc>https://synapseworks.org/ko/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/ko/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/ko/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/ko/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/ml/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/ml/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/ml/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/ml/products/</loc></url>
+  <url><loc>https://synapseworks.org/ml/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/ml/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/ml/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/ml/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/mr/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/mr/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/mr/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/mr/products/</loc></url>
+  <url><loc>https://synapseworks.org/mr/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/mr/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/mr/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/mr/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/nl/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/nl/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/nl/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/nl/products/</loc></url>
+  <url><loc>https://synapseworks.org/nl/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/nl/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/nl/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/nl/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/nb/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/nb/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/nb/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/nb/products/</loc></url>
+  <url><loc>https://synapseworks.org/nb/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/nb/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/nb/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/nb/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/oc/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/oc/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/oc/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/oc/products/</loc></url>
+  <url><loc>https://synapseworks.org/oc/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/oc/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/oc/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/oc/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/pl/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/pl/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/pl/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/pl/products/</loc></url>
+  <url><loc>https://synapseworks.org/pl/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/pl/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/pl/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/pl/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/pt-br/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/pt-br/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/pt-br/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/pt-br/products/</loc></url>
+  <url><loc>https://synapseworks.org/pt-br/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/pt-br/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/pt-br/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/pt-br/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/pt-pt/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/pt-pt/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/pt-pt/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/pt-pt/products/</loc></url>
+  <url><loc>https://synapseworks.org/pt-pt/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/pt-pt/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/pt-pt/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/pt-pt/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/ru/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/ru/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/ru/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/ru/products/</loc></url>
+  <url><loc>https://synapseworks.org/ru/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/ru/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/ru/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/ru/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/ro/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/ro/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/ro/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/ro/products/</loc></url>
+  <url><loc>https://synapseworks.org/ro/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/ro/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/ro/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/ro/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/sk/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/sk/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/sk/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/sk/products/</loc></url>
+  <url><loc>https://synapseworks.org/sk/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/sk/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/sk/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/sk/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/sr-latn/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/sr-latn/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/sr-latn/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/sr-latn/products/</loc></url>
+  <url><loc>https://synapseworks.org/sr-latn/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/sr-latn/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/sr-latn/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/sr-latn/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/sr-cyrl/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/sr-cyrl/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/sr-cyrl/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/sr-cyrl/products/</loc></url>
+  <url><loc>https://synapseworks.org/sr-cyrl/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/sr-cyrl/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/sr-cyrl/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/sr-cyrl/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/sv/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/sv/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/sv/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/sv/products/</loc></url>
+  <url><loc>https://synapseworks.org/sv/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/sv/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/sv/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/sv/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/ta/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/ta/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/ta/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/ta/products/</loc></url>
+  <url><loc>https://synapseworks.org/ta/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/ta/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/ta/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/ta/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/te/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/te/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/te/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/te/products/</loc></url>
+  <url><loc>https://synapseworks.org/te/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/te/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/te/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/te/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/th/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/th/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/th/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/th/products/</loc></url>
+  <url><loc>https://synapseworks.org/th/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/th/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/th/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/th/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/tr/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/tr/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/tr/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/tr/products/</loc></url>
+  <url><loc>https://synapseworks.org/tr/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/tr/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/tr/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/tr/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/ug/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/ug/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/ug/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/ug/products/</loc></url>
+  <url><loc>https://synapseworks.org/ug/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/ug/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/ug/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/ug/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/uk/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/uk/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/uk/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/uk/products/</loc></url>
+  <url><loc>https://synapseworks.org/uk/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/uk/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/uk/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/uk/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/ur/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/ur/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/ur/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/ur/products/</loc></url>
+  <url><loc>https://synapseworks.org/ur/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/ur/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/ur/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/ur/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/uz/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/uz/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/uz/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/uz/products/</loc></url>
+  <url><loc>https://synapseworks.org/uz/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/uz/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/uz/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/uz/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/vi/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/vi/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/vi/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/vi/products/</loc></url>
+  <url><loc>https://synapseworks.org/vi/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/vi/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/vi/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/vi/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/zh-cn/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/zh-cn/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/zh-cn/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/zh-cn/products/</loc></url>
+  <url><loc>https://synapseworks.org/zh-cn/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/zh-cn/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/zh-cn/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/zh-cn/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/zh-hk/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/zh-hk/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/zh-hk/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/zh-hk/products/</loc></url>
+  <url><loc>https://synapseworks.org/zh-hk/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/zh-hk/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/zh-hk/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/zh-hk/human-translator/</loc></url>
   <url><loc>https://synapseworks.org/zh-tw/products/submit-guard/</loc></url>
   <url><loc>https://synapseworks.org/zh-tw/apps/decision-register/</loc></url>
   <url><loc>https://synapseworks.org/zh-tw/apps/synapse/</loc></url>
-  <url><loc>https://synapseworks.org/zh-tw/products/</loc></url>
+  <url><loc>https://synapseworks.org/zh-tw/products/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/zh-tw/products/browser-tools/</loc></url>
   <url><loc>https://synapseworks.org/zh-tw/products/jira-apps/</loc></url>
   <url><loc>https://synapseworks.org/zh-tw/human-translator/</loc></url>
@@ -510,54 +510,54 @@
   <url><loc>https://synapseworks.org/zh-cn/donate/</loc></url>
   <url><loc>https://synapseworks.org/zh-hk/donate/</loc></url>
   <url><loc>https://synapseworks.org/zh-tw/donate/</loc></url>
-  <url><loc>https://synapseworks.org/ar/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/bn/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/ca/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/ckb/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/cs/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/de/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/el/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/es/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/et/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/fa/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/fil/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/fr/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/gl/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/he/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/hi/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/id/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/it/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/ja/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/ka/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/km/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/kn/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/ko/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/ml/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/mr/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/nl/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/nb/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/oc/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/pl/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/pt-br/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/pt-pt/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/ru/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/ro/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/sk/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/sr-latn/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/sr-cyrl/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/sv/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/ta/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/te/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/th/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/tr/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/ug/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/uk/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/ur/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/uz/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/vi/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/zh-cn/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/zh-hk/rme-pdf-scanner/privacy/</loc></url>
-  <url><loc>https://synapseworks.org/zh-tw/rme-pdf-scanner/privacy/</loc></url>
+  <url><loc>https://synapseworks.org/ar/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/bn/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/ca/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/ckb/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/cs/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/de/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/el/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/es/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/et/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/fa/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/fil/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/fr/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/gl/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/he/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/hi/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/id/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/it/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/ja/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/ka/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/km/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/kn/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/ko/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/ml/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/mr/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/nl/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/nb/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/oc/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/pl/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/pt-br/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/pt-pt/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/ru/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/ro/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/sk/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/sr-latn/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/sr-cyrl/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/sv/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/ta/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/te/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/th/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/tr/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/ug/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/uk/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/ur/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/uz/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/vi/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/zh-cn/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/zh-hk/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://synapseworks.org/zh-tw/rme-pdf-scanner/privacy/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://synapseworks.org/ar/rme-sync/privacy/</loc></url>
   <url><loc>https://synapseworks.org/bn/rme-sync/privacy/</loc></url>
   <url><loc>https://synapseworks.org/ca/rme-sync/privacy/</loc></url>

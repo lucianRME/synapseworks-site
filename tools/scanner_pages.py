@@ -6,11 +6,11 @@ from typing import NamedTuple
 BASE = Path(__file__).resolve().parents[1]
 SITE = "https://synapseworks.org"
 PRODUCT = "rme-pdf-scanner/"
-VERSION = "1.9.0"
+VERSION = "1.9.2"
 RELEASE = f"https://github.com/lucianRME/rme-pdf-scanner/releases/tag/v{VERSION}"
 ASSETS = "/assets/products/scanner-demo/"
 PLAY = ("https://play.google.com/store/apps/details?id=org.synapseworks.pageharbor"
-        "&amp;referrer=utm_source%3Dsynapseworks%26utm_medium%3Dwebsite%26utm_campaign%3Drme_190")
+        "&amp;referrer=utm_source%3Dsynapseworks%26utm_medium%3Dwebsite%26utm_campaign%3Drme_192")
 
 
 class ScannerCopy(NamedTuple):

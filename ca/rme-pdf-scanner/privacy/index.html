@@ -128,7 +128,7 @@
 <article class="scanner-guide" style="overflow-wrap:anywhere">
       <a href="/ca/rme-pdf-scanner/">RME: Private PDF Scanner</a>
       <h1>Privadesa</h1>
-      <p><bdi>SynapseWorks · Android · 1.9.0 · 2026-12-16</bdi></p>
+      <p><bdi>SynapseWorks · Android · 1.9.2 · 2026-12-29</bdi></p>
       <p>Els documents, l’OCR i la traducció es processen al dispositiu. Els fitxers eliminats romanen a la paperera fins que els esborris definitivament. La recuperació està desactivada inicialment. Si l’actives, l’últim esborrany es conserva en privat fins que el desis, el descartis o desactivis la funció.</p><p>L’arxivament automàtic està desactivat d’entrada. Si l’autoritzes, les noves captures es copien en PDF a la carpeta de baixades triada, fora del bloqueig de l’aplicació. Altres aplicacions amb accés les poden llegir. L’enviament amb RME Sync requereix un permís separat. En pausa se segueixen fent còpies. Esborra les anteriors manualment.</p><p>Google Play utilitza dades del dispositiu i de la versió per baixar paquets d’idiomes sense connexió. ML Kit pot enviar a Google identificadors i dades de diagnòstic i ús xifrades, sense documents.</p>
       <p><a href="mailto:privacy@synapseworks.org">privacy@synapseworks.org</a></p>
       <p>Els detalls dels productes, la documentació i les polítiques estan disponibles en anglès.</p>
@@ -137,14 +137,14 @@
         <section class="reading-section">
           <section aria-labelledby="scope-heading">
             <h2 id="scope-heading">Scope</h2>
-            <p>This policy applies to RME: Private PDF Scanner (including versions 1.8.0 and 1.9.0, package <code>org.synapseworks.pageharbor</code>), the Android application published by SynapseWorks, and to later releases that retain the same practices.</p>
+            <p>This policy applies to RME: Private PDF Scanner (version 1.9.2, package <code>org.synapseworks.pageharbor</code>), the Android application published by SynapseWorks, and to later releases that retain the same practices.</p>
             <p>Use of <a href="https://synapseworks.org/">synapseworks.org</a> is covered separately by the <a href="/privacy/">site-wide privacy policy</a> and <a href="/cookie-policy/">cookie policy</a>.</p>
           </section>
           <section aria-labelledby="summary-heading">
             <h2 id="summary-heading">Summary</h2>
             <div class="summary">
               <p><strong>RME: Private PDF Scanner has no account, ads, proprietary document backend, or RME-operated analytics or tracking service.</strong></p>
-              <p>Document images, OCR text, search indexes, and searchable-PDF text layers are processed on the device. Documents explicitly saved to RME are kept in its app-private on-device library; RME has no backend that receives or stores them and provides no proprietary cloud sync. You choose where to export, back up or share files. From 1.9.0 you can also turn on draft recovery and automatic filing separately. Both start off. Once approved, filing creates additional PDFs without asking each time.</p>
+              <p>Document images, OCR text, search indexes, and searchable-PDF text layers are processed on the device. Documents explicitly saved to RME are kept in its app-private on-device library; RME has no backend that receives or stores them and provides no proprietary cloud sync. You choose where to export, back up or share files. You can also turn on draft recovery and automatic filing separately. Both start off. Once approved, filing creates additional PDFs without asking each time.</p>
               <p>Google ML Kit may transmit encrypted technical diagnostics according to Google’s SDK disclosure. Those diagnostics are separate from RME: Private PDF Scanner’s own code and do not include document content.</p>
             </div>
           </section>
@@ -196,12 +196,12 @@
           </section>
           <section aria-labelledby="draft-heading">
             <h2 id="draft-heading">Recovering an unfinished scan</h2>
-            <p>In 1.9.0, <strong>More → Recover unfinished scans</strong> lets you keep the last completed draft in private storage on this device. It can contain page images, original PDFs, accepted edits and completed OCR. A failed update leaves the last good copy in place and may leave out recent edits. If app lock is on, unlock Scanner to resume or discard the draft.</p>
+            <p>In 1.9.2, <strong>More → Recover unfinished scans</strong> lets you keep the last completed draft in private storage on this device. It can contain page images, original PDFs, accepted edits and completed OCR. A failed update leaves the last good copy in place and may leave out recent edits. If app lock is on, unlock Scanner to resume or discard the draft.</p>
             <p>Saving to the library, discarding the scan or switching recovery off removes the draft. Drafts are excluded from Android and portable backups, automatic filing and sharing. A PDF you choose to share after resuming is a separate copy. Its recipient can keep it after you remove the draft.</p>
           </section>
           <section aria-labelledby="temporary-heading">
             <h2 id="temporary-heading">Temporary files, retention, and deletion</h2>
-            <p>By default, unsaved pages and OCR results last for the current session. Optional recovery in 1.9.0 works as described above. PDF import can use temporary app-private source and rendered page files. A temporary searchable PDF or share copy may be held in app cache while it is needed for a requested operation.</p>
+            <p>By default, unsaved pages and OCR results last for the current session. Optional recovery in 1.9.2 works as described above. PDF import can use temporary app-private source and rendered page files. A temporary searchable PDF or share copy may be held in app cache while it is needed for a requested operation.</p>
             <ul>
               <li>When you explicitly choose Save to RME, the app stores page copies, source assets where required for portability, thumbnails, title, timestamps, page order, editing state, folder assignment and OCR indexing status in its private on-device library. Recognized text and saved corrections are also stored locally.</li>
               <li>From version 1.8.0, deleting a saved document moves it to the Recycle bin and removes it from active library search. Documents and their associated data stay in the app-private bin until you restore them, permanently delete them, empty the bin, or remove the app’s data. New portable backups exclude items in the bin. Permanent deletion does not remove imported originals, exported copies or existing backups. RME retains local document IDs after permanent deletion to prevent a known deleted document from being recreated silently during restore. Those markers contain no names, text or images. Deleting a folder leaves its documents in the library.</li>
@@ -227,7 +227,7 @@
           </section>
           <section aria-labelledby="filing-heading">
             <h2 id="filing-heading">Automatic filing and copies outside the app</h2>
-            <p>In 1.9.0 on Android 10 or later, choose a dedicated Downloads subfolder under <strong>More → Automatic filing</strong>. Choosing a folder alone does not start filing. You must confirm <strong>Turn on phone copies</strong>, even for a folder selected before this confirmation was introduced.</p>
+            <p>In 1.9.2 on Android 10 or later, choose a dedicated Downloads subfolder under <strong>More → Automatic filing</strong>. Choosing a folder alone does not start filing. You must confirm <strong>Turn on phone copies</strong>, even for a folder selected before this confirmation was introduced.</p>
             <p>Each time you save a new scan made entirely with the camera to the library, Scanner also writes a named PDF there. Imports, edits to saved documents and recovery checkpoints are excluded. <strong>These PDFs are outside the app lock.</strong> Other apps with folder access may immediately read their names and contents, sync or forward them. Choose a new, empty folder for local use only.</p>
             <p>Filing continues before pairing and while computer delivery is paused. <strong>Stop creating phone copies</strong> stops future copies and status checks. Delete existing copies manually. Deleting a library entry, clearing app data or uninstalling Scanner leaves external copies, backups and exports in place.</p>
           </section>
@@ -256,7 +256,7 @@
           </section>
           <section aria-labelledby="support-links-heading">
             <h2 id="support-links-heading">External support links</h2>
-            <p>In 1.9.0 the Google Play app contains no donation prompts or payment links. The GitHub edition and website offer optional support. All document features remain free. Choosing a provider in the GitHub edition opens a public link in a browser or another app. Scanner sends no document, OCR text, account details or payment identifier and does not process payments. The page can use your app language. The destination may see your IP address and use cookies or an existing login under its own policy. Copying a link places its address on the Android clipboard.</p>
+            <p>Neither the Google Play nor the standalone edition contains donation prompts or payment links. All document features remain free. Optional donations are available on the website. Payment providers apply their own privacy policies.</p>
           </section>
           <section aria-labelledby="children-heading">
             <h2 id="children-heading">Children</h2>
