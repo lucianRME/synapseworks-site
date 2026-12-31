@@ -2,7 +2,7 @@
 
 RME: Private PDF Scanner is an open-source, privacy-first Android document scanner published by SynapseWorks. It was formerly known as PageHarbor.
 
-> **[RME 1.10.0 on GitHub](https://github.com/lucianRME/rme-pdf-scanner/releases/tag/v1.10.0)** · 30 December 2026. The [Google Play](https://play.google.com/store/apps/details?id=org.synapseworks.pageharbor&referrer=utm_source%3Dgitbook%26utm_medium%3Ddocumentation%26utm_campaign%3Drme_1100) update was submitted for review. Stay on your current channel for updates.
+> **[RME 1.10.0 on GitHub](https://github.com/lucianRME/rme-pdf-scanner/releases/tag/v1.10.0)** · 30 December 2026. The [Google Play](https://play.google.com/store/apps/details?id=org.synapseworks.pageharbor&referrer=utm_source%3Dgitbook%26utm_medium%3Ddocumentation%26utm_campaign%3Drme_1100) update is available now. Stay on your current channel for updates.
 
 ## Start here
 
