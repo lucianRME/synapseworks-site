@@ -1,13 +1,13 @@
 # Getting started
 
-[Get RME: Private PDF Scanner on Google Play](https://play.google.com/store/apps/details?id=org.synapseworks.pageharbor&utm_source=synapseworks&utm_medium=website&utm_campaign=rme_product) for an Android device running API level 26 or later.
+[Get RME: Private PDF Scanner on Google Play](https://play.google.com/store/apps/details?id=org.synapseworks.pageharbor&referrer=utm_source%3Dgitbook%26utm_medium%3Ddocumentation%26utm_campaign%3Drme_1100) for an Android device running API level 26 or later.
 
 ## Start a document
 
 For a shortcut, long-press the app icon or add the **RME Scan** widget on supported Android home screens. To resume an interrupted scan later, first turn on **More → Recover unfinished scans**.
 
 1. Choose **Scan** and select a capture mode, import a PDF or image with Android’s file picker, or share a file to RME. **Google auto scan** is an optional scanner in Tools.
-2. Review pages, reorder or rotate them, remove pages you do not need, and apply a document filter if useful. The optional Google scanner supports up to 20 pages per scan; ordinary file import and migration can preserve longer documents within RME's safety limits.
+2. For one new built-in camera page, choose **Save to RME** in review and confirm the name. To edit first, review pages, reorder or rotate them, remove pages you do not need, and apply a document filter if useful. The optional Google scanner supports up to 20 pages per scan; ordinary file import and migration can preserve longer documents within RME's safety limits.
 3. Choose **Save to RME** if you want the document in RME's private on-device library. With recovery enabled, reopening RME lets you resume one unfinished draft from the last completed save point.
 4. Reopen a saved document to edit it, run OCR, export it, or share it.
 

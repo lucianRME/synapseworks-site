@@ -6,11 +6,11 @@ from typing import NamedTuple
 BASE = Path(__file__).resolve().parents[1]
 SITE = "https://synapseworks.org"
 PRODUCT = "rme-pdf-scanner/"
-VERSION = "1.9.2"
+VERSION = "1.10.0"
 RELEASE = f"https://github.com/lucianRME/rme-pdf-scanner/releases/tag/v{VERSION}"
 ASSETS = "/assets/products/scanner-demo/"
 PLAY = ("https://play.google.com/store/apps/details?id=org.synapseworks.pageharbor"
-        "&amp;referrer=utm_source%3Dsynapseworks%26utm_medium%3Dwebsite%26utm_campaign%3Drme_192")
+        "&amp;referrer=utm_source%3Dsynapseworks%26utm_medium%3Dwebsite%26utm_campaign%3Drme_1100")
 
 
 class ScannerCopy(NamedTuple):
@@ -78,6 +78,20 @@ GUIDES = {
         <p>În RME, deschide instrumentul <strong>Move from another scanner</strong>, alege Microsoft Lens și selectează fișierele PDF sau imaginile din selectorul Android. Dacă fișierele sunt în OneDrive și acesta apare în selector, le poți alege de acolo.</p>
         <p>RME importă fișierele pe care le alegi. Albumele și organizarea din contul Lens nu se transferă automat. Păstrează fișierele originale până verifici numărul și ordinea paginilor importate.</p>"""),
 }
+
+
+def romanian_launch():
+    return """<section class="scanner-guide">
+      <h2>Scanare profesională. Documentele tale rămân la tine.</h2>
+      <p>Versiunea 1.10.0 este disponibilă pe GitHub. Actualizarea pentru Google Play a fost trimisă spre examinare. Pentru actualizări, folosește același canal de instalare.</p>
+      <p>Scanează fără cont, reclame sau urmărire. RME nu solicită permisiunea INTERNET. Scanarea automată Google și componentele opționale pot folosi serviciile Google Play, care se pot conecta separat.</p>
+      <div class="scanner-actions"><a href="/assets/products/scanner-110/review.png"><img src="/assets/products/scanner-110/review.webp" alt="Salvare directă din previzualizare, interfață în engleză" width="216" height="468" loading="lazy"></a>
+      <a href="/assets/products/scanner-110/crop.png"><img src="/assets/products/scanner-110/crop.webp" alt="Patru colțuri și patru laturi reglabile" width="216" height="468" loading="lazy"></a></div>
+      <h2>Mai mult loc pentru pagină</h2><p>După ce fotografiezi o singură pagină cu camera integrată, alege <strong>Salvează în RME</strong> și confirmă numele. Poți ajusta cele patru colțuri și cele patru laturi prin atingere, cu tastatura sau cu un cititor de ecran. Pentru un fișier separat, alege <strong>Exportă PDF</strong>.</p>
+      <p>Îmbunătățirea automată păstrează mai bine detaliile deschise la culoare. OCR urmărește mai bine unele rânduri de prețuri. Compară sumele propuse cu bonul și corectează-le înainte de export.</p>
+      <h2>Fișiere mai mici în anumite situații</h2><p>Într-un test pe zece pagini digitale, fișierele PDF obișnuite au ocupat în total cu 16,91% mai puțin spațiu după optimizare, fără pierderi suplimentare de imagine. La șase fotografii, dimensiunea nu a scăzut. Testele au comparat două versiuni în dezvoltare.</p>
+      <p>În 34 de perechi de scanări ale unui ecran pe Galaxy S25 Ultra, timpul median până la salvarea PDF-ului de test a scăzut cu 21,6% față de 1.9.2. Am măsurat o versiune preliminară, pe un ecran, fără să constatăm o declanșare mai rapidă.</p>
+      <p>În engleză · <a href="/rme-pdf-scanner/#difference">Compară imaginile</a> · <a href="/rme-pdf-scanner/performance/">Metodologie și limite</a> · <a href="/rme-pdf-scanner/vs-adobe-scan/">Adobe Scan</a> · <a href="/rme-pdf-scanner/vs-camscanner/">CamScanner</a></p></section>"""
 
 
 def romanian_details():
@@ -148,8 +162,10 @@ def product_page(locale, copy, alternates, menu, rtl):
         <a class="scanner-star" href="https://github.com/lucianRME/rme-pdf-scanner" hreflang="en"><span aria-hidden="true">☆</span> {copy.star}</a>
         <a class="alternative-badge" href="https://alternativeto.net/software/rme-pdf-scanner/about/?utm_source=badge&amp;utm_medium=referral" hreflang="en" target="_blank" rel="noopener noreferrer"><img src="/assets/awards/alternativeto.svg" alt="RME: Private PDF Scanner · AlternativeTo" width="147" height="50"></a></div>
     </section>
+{romanian_launch() if locale.code == "ro" else ""}
     {demo(copy)}
     {romanian_details() + guide_links() if locale.code == "ro" else ""}
     <div class="scanner-actions">
       <a href="/rme-pdf-scanner/" hreflang="en">RME: Private PDF Scanner (English)</a></div>'''
-    return document(locale, locale.path + PRODUCT, title, description, alternates, menu, body, rtl)
+    image = "/assets/products/scanner-110/ro.png" if locale.code == "ro" else "/rme-pdf-scanner/og.png"
+    return document(locale, locale.path + PRODUCT, title, description, alternates, menu, body, rtl, image=image)

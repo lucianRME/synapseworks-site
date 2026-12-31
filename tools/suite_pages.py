@@ -40,7 +40,7 @@ def page(locale, slug, products, copy, alternates, menu, rtl):
         for index in CATALOGS[slug]:
             name, path = products[index]
             if path == "/" + scanner_pages.PRODUCT:
-                name = f"<bdi>{name} {scanner_pages.VERSION}</bdi>"
+                name = f"<bdi>{name} · GitHub {scanner_pages.VERSION}</bdi>"
             cards.append(f'<article class="product-card"><h2><a href="{locale.path}{path[1:]}">{name}</a></h2>'
                          f'<p>{escape(locale[9 + index])}</p></article>')
         content = f'<section class="page-intro"><h1>{title}</h1></section><div class="translated-catalog">{"".join(cards)}</div>'

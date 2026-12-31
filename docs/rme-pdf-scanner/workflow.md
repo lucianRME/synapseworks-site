@@ -17,6 +17,12 @@ Choose **Scan** for the built-in camera. RME asks for camera permission when you
 
 The optional Google scanner supports up to 20 pages per scan; ordinary file import and migration can preserve longer documents within RME's safety limits. You can review, reorder, rotate, remove, add, and filter pages before saving or export. PDF import uses temporary app-private copies and rendered pages during preparation.
 
+## Review one new page
+
+After a single capture in the built-in document camera, use **Save to RME** and confirm the suggested name or type a new one. Use **Review corners** to adjust the four corners and four sides instead. Try the directional controls with a keyboard or screen reader. Check that the page still includes small type at the edges.
+
+**Edit original** keeps editing available. Choose **Export PDF** for a separate file. Document Cleanup and Auto Enhance can change how a saved edit looks when reopened. Keep a separate export if its exact appearance matters. Verify recognized amounts against the original before using them.
+
 ## Resume an interrupted scan
 
 Enable **More → Recover unfinished scans** before you start. Reopen the app and tap **Resume** to pick up from the last completed save point. Choose **Save to RME** for a new library document or **Save changes** when editing a saved document. **Export PDF** creates a separate copy.

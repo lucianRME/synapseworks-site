@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/styles.css?v=20261020-products-menu">
+<title>RME scanner performance | 1.9.2 and 1.10.0 tests</title>
+  <link rel="canonical" href="https://synapseworks.org/rme-pdf-scanner/performance/">
+  <meta name="description" content="See how RME changed across 34 paired Samsung scans, digital exports and reading-order trials. Explore the results, test setup and limitations.">
+  <meta property="og:site_name" content="SynapseWorks">
+  <meta property="og:url" content="https://synapseworks.org/rme-pdf-scanner/performance/">
+  <meta property="og:title" content="RME scanner performance | 1.9.2 and 1.10.0 tests">
+  <meta property="og:description" content="See how RME changed across 34 paired Samsung scans, digital exports and reading-order trials. Explore the results, test setup and limitations.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://synapseworks.org/rme-pdf-scanner/performance/og.png">
+  <meta property="og:image:alt" content="RME scanner performance | 1.9.2 and 1.10.0 tests">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RME scanner performance | 1.9.2 and 1.10.0 tests"><meta name="twitter:description" content="See how RME changed across 34 paired Samsung scans, digital exports and reading-order trials. Explore the results, test setup and limitations.">
+  <meta name="twitter:image" content="https://synapseworks.org/rme-pdf-scanner/performance/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SynapseWorks", "item": "https://synapseworks.org/"}, {"@type": "ListItem", "position": 2, "name": "RME PDF Scanner", "item": "https://synapseworks.org/rme-pdf-scanner/"}, {"@type": "ListItem", "position": 3, "name": "Performance", "item": "https://synapseworks.org/rme-pdf-scanner/performance/"}]}</script>
+<style>
+    :root { --bg: #f8fafc; --card: #fff; --text: #0f172a; --muted: #475569; --border: #e2e8f0; --accent: #0f766e; --accent-soft: #dff5f1; --accent-ink: #fff; --panel: #f5f7fb; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Helvetica Neue", Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
+    main { flex: 1; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible, .skip-link:focus-visible { outline: 3px solid #173e85; outline-offset: 3px; border-radius: 4px; }
+    .skip-link { position: absolute; left: 18px; top: 8px; transform: translateY(-150%); background: var(--text); color: #fff; padding: 8px 12px; z-index: 2; }
+    .skip-link:focus-visible { transform: translateY(0); }
+    .page-wrap { max-width: 1100px; width: 100%; margin: 22px auto 0; padding: 0 24px 30px; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr); gap: 18px; align-items: stretch; }
+    .hero-card, .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 26px; box-shadow: 0 12px 30px rgba(15, 23, 42, .08); }
+    .hero-card h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.12; margin-bottom: 14px; }
+    .eyebrow { display: inline-flex; background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 6px 13px; font-size: 12px; font-weight: 700; margin-bottom: 14px; }
+    .lede { color: var(--muted); font-size: 18px; max-width: 650px; margin-bottom: 20px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+    .cta { display: inline-flex; align-items: center; justify-content: center; background: var(--accent); color: var(--accent-ink); padding: 10px 14px; border-radius: 10px; font-weight: 700; }
+    .cta:hover { color: var(--accent-ink); text-decoration: none; }
+    .cta.secondary { background: var(--text); }
+    .play-badge { display: block; flex: 0 0 auto; line-height: 0; }
+    .play-badge img { display: block; width: auto; height: 48px; }
+    .alternative-badge { display: block; flex: 0 0 auto; line-height: 0; }
+    .alternative-badge img { display: block; width: 147px; height: auto; max-width: 100%; }
+    .sourceforge-award { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 20px 0 0; }
+    .sourceforge-award a { display: block; flex: 0 0 auto; background: #fff; border-radius: 8px; }
+    .sourceforge-award img { display: block; width: 125px; max-width: 100%; height: auto; }
+    .sourceforge-award figcaption { color: var(--muted); font-size: 13px; }
+    .supporting-link { display: inline-block; font-size: 14px; }
+    .product-help { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 16px; font-size: 15px; font-weight: 700; }
+    .ios-interest .card { box-shadow: none; }
+    .ios-interest h2 { font-size: 25px; line-height: 1.25; margin-bottom: 8px; }
+    .interest-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    button.cta { border: 0; cursor: pointer; font: inherit; }
+    button.cta:disabled { cursor: not-allowed; opacity: .65; }
+    .interest-status { margin: 12px 0 0; color: var(--muted); }
+    .interest-status.error { color: #b42318; }
+    .turnstile-container { min-height: 1px; margin: 12px 0 0; max-width: 100%; }
+    .email-follow-up { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .email-field { display: grid; gap: 6px; max-width: 390px; margin: 12px 0; }
+    .email-field input { width: 100%; min-height: 42px; border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; font: inherit; color: var(--text); }
+    .privacy-copy { font-size: 14px; }
+    [hidden] { display: none !important; }
+    .status { color: var(--muted); font-size: 14px; }
+    .hero-note { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 20px; color: var(--muted); }
+    .hero-note h2 { color: var(--text); font-size: 20px; margin-bottom: 8px; }
+    .section { margin-top: 26px; }
+    .section h2 { font-size: 25px; line-height: 1.25; margin-bottom: 8px; }
+    .section-intro { color: var(--muted); max-width: 720px; margin-bottom: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .card h3 { font-size: 18px; margin-bottom: 6px; }
+    .card p, .card li { color: var(--muted); }
+    .card ul { margin: 8px 0 0 18px; }
+    .card li { margin-bottom: 6px; }
+    .privacy-grid .card { background: var(--panel); }
+    .note { border: 1px solid var(--border); border-left: 4px solid var(--accent); background: var(--panel); border-radius: 10px; padding: 14px 16px; color: var(--muted); }
+    .rebrand-note { margin-top: 14px; }
+    .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .split .card { box-shadow: none; }
+    .link-list { list-style: none; margin: 0; }
+    .link-list li { margin-bottom: 8px; }
+    @media (max-width: 760px) { .hero, .split { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .page-wrap { margin-top: 14px; padding: 0 18px 24px; } .hero-card, .card { padding: 20px; } }
+    .rme-refresh .hero-visual.rme-app-preview { width: min(72vw, 270px); justify-self: center; }
+  </style>
+  <script src="/site-navigation.js?v=20261020" defer></script>
+  <link rel="stylesheet" href="/site-shell.css?v=20261020-secondary">
+  <link rel="stylesheet" href="/secondary.css?v=20261020">
+<link rel="stylesheet" href="/scanner-110.css"></head>
+<body class="site-shell rme-refresh">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="SynapseWorks home">SynapseWorks</a>
+    <nav aria-label="Primary navigation">
+      <details class="products-menu">
+        <summary>Products <img class="products-menu-chevron" src="/assets/navigation/caret-down.svg" alt="" width="12" height="12" aria-hidden="true"></summary>
+        <div class="products-menu-wrap">
+          <div class="products-menu-panel">
+            <div class="products-menu-columns">
+              <div class="products-menu-group">
+                <p class="products-menu-label" id="products-menu-group-1">Everyday tools</p>
+                <ul aria-labelledby="products-menu-group-1">
+                  <li><a class="product-menu-link" aria-labelledby="menu-scan-title" aria-describedby="menu-scan-description" href="/rme-pdf-scanner/" aria-current="page"><span class="product-menu-icon"><img src="/assets/navigation/scan.svg" alt="" width="28" height="28" aria-hidden="true"></span><span class="product-menu-copy"><strong id="menu-scan-title">RME: Private PDF Scanner</strong><small id="menu-scan-description">Android · Documents</small></span></a></li>
+                  <li><a class="product-menu-link" aria-labelledby="menu-shield-check-title" aria-describedby="menu-shield-check-description" href="/products/submit-guard/"><span class="product-menu-icon"><img src="/assets/navigation/shield-check.svg" alt="" width="28" height="28" aria-hidden="true"></span><span class="product-menu-copy"><strong id="menu-shield-check-title">Submit Guard</strong><small id="menu-shield-check-description">Chrome · Browser tools</small></span></a></li>
+                </ul>
+              </div>
+              <div class="products-menu-group">
+                <p class="products-menu-label" id="products-menu-group-2">Jira apps <span class="products-menu-stage">Early-stage</span></p>
+                <ul aria-labelledby="products-menu-group-2">
+                  <li><a class="product-menu-link" aria-labelledby="menu-list-checks-title" aria-describedby="menu-list-checks-description" href="/apps/decision-register/"><span class="product-menu-icon"><img src="/assets/navigation/list-checks.svg" alt="" width="28" height="28" aria-hidden="true"></span><span class="product-menu-copy"><strong id="menu-list-checks-title">Decision Register for Jira</strong><small id="menu-list-checks-description">Jira · Decision visibility</small></span></a></li>
+                  <li><a class="product-menu-link" aria-labelledby="menu-flow-arrow-title" aria-describedby="menu-flow-arrow-description" href="/apps/synapse/"><span class="product-menu-icon"><img src="/assets/navigation/flow-arrow.svg" alt="" width="28" height="28" aria-hidden="true"></span><span class="product-menu-copy"><strong id="menu-flow-arrow-title">Synapse for Jira</strong><small id="menu-flow-arrow-description">Jira · Delivery workflows</small></span></a></li>
+                </ul>
+              </div>
+            </div>
+            <a class="products-menu-all" href="/products/">View all products <img src="/assets/navigation/arrow-right.svg" alt="" width="16" height="16" aria-hidden="true"></a>
+          </div>
+        </div>
+      </details>
+      <a href="/docs/">Documentation</a>
+      <a href="/support/">Support</a>
+    </nav>
+  </header>
+<main class="product110" id="main-content"><section class="opening story"><div class="wrap">
+<p class="crumbs"><a href="/">SynapseWorks</a> / <a href="/rme-pdf-scanner/">RME PDF Scanner</a> / Performance</p>
+<h1>From shutter to saved PDF</h1><p class="lead">See how RME changed across 34 paired Samsung scans, digital exports and reading-order trials. Explore the results, test setup and limitations.</p></div></section>
+<nav class="subnav" aria-label="Scanner guides"><div class="wrap"><a href="/rme-pdf-scanner/">RME Scanner</a><a href="/rme-pdf-scanner/vs-adobe-scan/">RME vs Adobe Scan</a><a href="/rme-pdf-scanner/vs-camscanner/">RME vs CamScanner</a><a href="/rme-pdf-scanner/alternatives/">Scanner alternatives</a></div></nav><article class="reader wrap"><p class="kicker">December 2026 · SynapseWorks testing</p>
+<p class="lead">The largest time saving came after capture. In our fixed-phone test the median time from a scripted shutter action to a saved PDF fell by <strong>21.6%</strong>. The shutter itself did not get faster.</p>
+<figure class="bars"><figcaption>Scripted shutter to saved test PDF · median</figcaption><div><span>RME 1.9.2</span><b>3,993.5 ms</b><i style="width:97.402%"></i></div><div><span>1.10.0 test build</span><b>3,132.5 ms</b><i style="width:76.402%"></i></div></figure>
+<p>We compared an isolated build of 1.9.2 with an early 1.10.0 build before the histogram change at f45c0da6. The published 1.10.0 app uses source 40403930. These measurements track the development of the features. They are not new timings of the signed release.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Galaxy S25 Ultra · median / 95th percentile in milliseconds"><table><caption>Galaxy S25 Ultra · median / 95th percentile in milliseconds</caption><thead><tr><th scope="col">Stage</th><th scope="col">1.9.2</th><th scope="col">1.10.0 test</th></tr></thead><tbody><tr><th scope="row">Camera screen to stream</th><td>488 / 514</td><td>487 / 513</td></tr><tr><th scope="row">Click to JPEG</th><td>856.5 / 947</td><td>877.5 / 900</td></tr><tr><th scope="row">Click to review</th><td>1,186.5 / 1,378</td><td>1,190.5 / 1,273</td></tr><tr><th scope="row">Edge detection</th><td>148 / 345</td><td>171 / 392</td></tr><tr><th scope="row">Export start to saved</th><td>1,953 / 2,320</td><td>895 / 1,118</td></tr><tr><th scope="row">Scripted shutter to saved PDF</th><td>3,993.5 / 4,582</td><td>3,132.5 / 3,404</td></tr></tbody></table></div>
+<p>34 complete pairs on Android 17, five repeated sheets on a Mac display, 17 pairs in each order. The battery sensor read 29.6–35.6 °C. All 68 PDFs kept the four marker centres. Only 23 pairs met the 3% registration tolerance. We included all 34 pairs for timing, excluding two pilots and two interrupted attempts. Moiré, display refresh and reflections limit optical conclusions.</p>
+<p>We divided the difference of the two medians by 3,993.5 ms. Stages overlap and their medians cannot be added. In half the pairs the newer review took longer. Edge detection was slower. Scripted export to a test file excludes sharing and the time a person takes to choose a destination.</p>
+<h2>Less waiting for filters</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Separate Samsung photo replays · median milliseconds"><table><caption>Separate Samsung photo replays · median milliseconds</caption><thead><tr><th scope="col">Replay</th><th scope="col">Document Cleanup</th><th scope="col">Auto Enhance</th></tr></thead><tbody><tr><th scope="row">1.9.2 · initial pairs</th><td>1,969.5</td><td>1,058.5</td></tr><tr><th scope="row">b0a2b50e · same trial</th><td>1,582</td><td>782</td></tr><tr><th scope="row">Early parallel processing</th><td>624.3</td><td>677.4</td></tr><tr><th scope="row">Later build through 74d6000b</th><td>720.5</td><td>678.5</td></tr></tbody></table></div>
+<p>The first trial used 20 observations per build after warm-up. Two 3,024 × 4,032 photos of a display were corrected to 1,799 × 2,463 and 2,055 × 2,816. The next study used ten alternating pairs with two positions. A later qualification used ten observations per stage on the two archived photos after tone adjustments. Compare rows within their trials. The early low time is not a forecast for the release.</p>
+<p>Our earlier controlled Auto Enhance chart had 842 of 1,461 highlight samples at maximum in b0a2b50e and zero after correction. The trade-off was lower contrast on some fine rules. A filter cannot restore details lost to sensor clipping. <a href="/rme-pdf-scanner/#difference">Compare the original and the processed page</a>.</p>
+<h2>What changed in the PDF?</h2>
+<p>We compared the writer before and after the storage changes between 3411efe9 and 74d6000b. Packing JPEG data reversibly and reusing repeated images can save space without changing the displayed page. File size fell by <strong>16.91% in aggregate on ten ordinary digital sheets</strong> and 21.78% on three matched development files. Six photographic controls had no saving. All 160 paired render checks matched pixel for pixel.</p>
+<p>There was a small cost. Ordinary PDF creation in that separate trial rose by 11.14 ms at the median across 20 measurements per path. Size-targeted exports can instead reduce image quality.</p>
+<h2>From the page to a payable amount</h2>
+<p>In two generated sets of 810 positive scenes, the revised detector made zero protected-ink cuts. On the first set, 1.9.2 made 44. There were still false suggestions on 75 and 76 of the 270 negative controls respectively. Always check the corners.</p>
+<p>On 780 generated payable examples, the text parser at 93550db3 suggested the right amount 660 times (84.62%), up from 525 (67.31%) at f45c0da6. It missed 120, suggested no wrong amounts and abstained on all 180 ambiguous cases. Later conflict guards followed. This was supplied text, so camera and OCR errors were outside that test.</p>
+<p>In the later reading-order trial against 3411efe9, character error fell from 29.84% to 11.93% on 24 held-out layouts. On 24 dense small-print pages it remained high at 59.92%, down from 70.89%. Exact numeric matches stayed at 210/242 and 165/336. Check numbers and names before using them.</p>
+<h2 id="readability">What a separate reader could read</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Readability of exported pages · lower error is better"><table><caption>Readability of exported pages · lower error is better</caption><thead><tr><th scope="col">Output</th><th scope="col">Character error</th><th scope="col">Exact numeric tokens</th></tr></thead><tbody><tr><th scope="row">RME 1.9.2</th><td>16.74%</td><td>335/440</td></tr><tr><th scope="row">RME 1.10 test</th><td>14.53%</td><td>326/440</td></tr><tr><th scope="row">Adobe Scan</th><td>16.66%</td><td>330/440</td></tr><tr><th scope="row">CamScanner</th><td>19.52%</td><td>349/440</td></tr></tbody></table></div>
+<p>On a Galaxy S25 Ultra we used Android PdfRenderer to render each PDF at heights of 1,600, 2,048, 2,399 and 2,800 pixels. The three digital inputs were identical 1,697 × 2,399 JPEGs of fine type, a chart and simulated pencil. Four sizes repeat the same text. These are three underlying pages, not twelve independent documents.</p>
+<p>The same reference OCR reader and ordering rules ran on every output. We pooled character edits against 9,348 reference characters after Unicode NFC and whitespace normalization, keeping case and punctuation. Exact matches count tokens containing a digit anywhere on the page, capped by their reference frequency. A matched number can still be in the wrong field.</p>
+<p>RME used Document Cleanup and ordinary PDFs at revision 3411efe9. Later storage and OCR changes are separate. We used the manually adjusted third page of the Adobe chart export because the first framing missed markers. Commercial build numbers and presets were unavailable. This tests readability through one reader, not the apps’ own OCR. There was no matched physical-paper or first-use preference trial.</p>
+<p>1.9.2 performed better than the later RME image pipeline at the two smaller render sizes. Adobe and CamScanner both made smaller files for the fine-print and pencil sheets. The Adobe chart was a multi-page file, so we excluded it from size comparisons.</p>
+<h2>More of the page on screen</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Page width as a share of the window"><table><caption>Page width as a share of the window</caption><thead><tr><th scope="col">Screen</th><th scope="col">Earlier RME</th><th scope="col">1.10.0</th><th scope="col">Adobe Scan</th><th scope="col">CamScanner</th></tr></thead><tbody><tr><th scope="row">Review</th><td>81.8%</td><td>95.7%</td><td>91.7%</td><td>73.9%</td></tr><tr><th scope="row">Manual crop</th><td>60.6%</td><td>88.6%</td><td>84.5%</td><td>88.4%</td></tr><tr><th scope="row">Handles</th><td>4</td><td>8</td><td>8</td><td>8</td></tr></tbody></table></div>
+<p>One portrait A4 example per interface on a 1,080 × 2,340 Galaxy S25 Ultra. We divided the displayed white page width by the window width. RME used a 257 × 364 thumbnail and the others a 1,697 × 2,399 original. Use this only to compare layout. It cannot establish sharpness or overall usability.</p><p>Earlier RME here means 74d6000b. The two-pixel crop difference with CamScanner is effectively a tie. With permissions set, a simulated native shutter and the suggested name, keeping one page from Home took six actions at 3411efe9, five at 74d6000b and four at 40403930. That ends at an editable local document. Exporting a PDF is separate.</p>
+<p>Earlier 1.9.0 data lacked a matching protocol, so we report no speed change against it. Results come from the RME team and have not been independently replicated.</p>
+<h2>Try RME on Android</h2><p>Choose your usual installation channel. If you already have the app, stay on that channel to update it.</p>
+<div class="actions"><a class="primary" href="https://play.google.com/store/apps/details?id=org.synapseworks.pageharbor&amp;referrer=utm_source%3Dsynapseworks%26utm_medium%3Dwebsite%26utm_campaign%3Drme_1100">View on Google Play <span aria-hidden="true">↗</span></a>
+<a class="ghost" href="https://github.com/lucianRME/rme-pdf-scanner/releases/tag/v1.10.0">Download APK on GitHub <span aria-hidden="true">↓</span></a></div>
+<p class="statusline">Free for Android 8+ · 1.10.0 is on GitHub. Google Play update submitted for review.</p><p><a href="/rme-pdf-scanner/#difference">Inspect RME samples</a> · <a href="/rme-pdf-scanner/privacy/">Privacy policy</a> · <a href="https://github.com/lucianRME/rme-pdf-scanner">Browse source</a></p></article></main>
+<footer class="site-footer">
+    <div class="site-container site-footer-layout">
+      <span class="site-copyright">© 2026 <a href="/" aria-label="SynapseWorks home">SynapseWorks</a></span>
+      <nav class="site-footer-links" aria-label="Footer navigation">
+        <a href="/products/">Products</a>
+        <a href="/docs/">Documentation</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/security/">Security</a>
+        <a href="/cookie-policy/">Cookie policy</a>
+        <a href="/terms/">Terms</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

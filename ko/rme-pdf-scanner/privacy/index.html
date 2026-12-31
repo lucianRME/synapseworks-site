@@ -128,7 +128,7 @@
 <article class="scanner-guide" style="overflow-wrap:anywhere">
       <a href="/ko/rme-pdf-scanner/">RME: Private PDF Scanner</a>
       <h1>개인정보 보호</h1>
-      <p><bdi>SynapseWorks · Android · 1.9.2 · 2026-12-29</bdi></p>
+      <p><bdi>SynapseWorks · Android · 1.10.0 · 2026-12-30</bdi></p>
       <p>문서 처리, 문자 인식, 번역은 기기에서 이루어집니다. 삭제한 문서는 영구 삭제할 때까지 휴지통에 남습니다. 초안 복구는 기본적으로 꺼져 있습니다. 켜면 저장하거나 버리거나 복구를 끌 때까지 마지막 초안을 비공개로 보관합니다.</p><p>자동 보관은 기본적으로 꺼져 있습니다. 동의하면 새 카메라 스캔의 PDF 사본이 앱 잠금이 적용되지 않는 선택한 다운로드 폴더에 저장됩니다. 접근 권한이 있는 다른 앱에서도 읽을 수 있습니다. RME Sync 전송에는 별도의 승인이 필요합니다. 전송을 일시 중지해도 사본은 계속 생성됩니다. 기존 사본은 직접 삭제하세요.</p><p>Google Play는 오프라인 언어 팩을 다운로드할 때 기기 및 버전 정보를 사용합니다. ML Kit는 식별자, 진단 및 사용 데이터를 암호화해 Google에 보낼 수 있습니다. 문서 내용은 포함되지 않습니다.</p>
       <p><a href="mailto:privacy@synapseworks.org">privacy@synapseworks.org</a></p>
       <p>제품 상세 정보, 문서, 정책은 영어로 제공됩니다.</p>
@@ -137,7 +137,7 @@
         <section class="reading-section">
           <section aria-labelledby="scope-heading">
             <h2 id="scope-heading">Scope</h2>
-            <p>This policy applies to RME: Private PDF Scanner (version 1.9.2, package <code>org.synapseworks.pageharbor</code>), the Android application published by SynapseWorks, and to later releases that retain the same practices.</p>
+            <p>This policy applies to RME: Private PDF Scanner (version 1.10.0, package <code>org.synapseworks.pageharbor</code>), the Android application published by SynapseWorks, and to later releases that retain the same practices.</p>
             <p>Use of <a href="https://synapseworks.org/">synapseworks.org</a> is covered separately by the <a href="/privacy/">site-wide privacy policy</a> and <a href="/cookie-policy/">cookie policy</a>.</p>
           </section>
           <section aria-labelledby="summary-heading">
@@ -196,12 +196,12 @@
           </section>
           <section aria-labelledby="draft-heading">
             <h2 id="draft-heading">Recovering an unfinished scan</h2>
-            <p>In 1.9.2, <strong>More → Recover unfinished scans</strong> lets you keep the last completed draft in private storage on this device. It can contain page images, original PDFs, accepted edits and completed OCR. A failed update leaves the last good copy in place and may leave out recent edits. If app lock is on, unlock Scanner to resume or discard the draft.</p>
+            <p>In 1.10.0, <strong>More → Recover unfinished scans</strong> lets you keep the last completed draft in private storage on this device. It can contain page images, original PDFs, accepted edits and completed OCR. A failed update leaves the last good copy in place and may leave out recent edits. If app lock is on, unlock Scanner to resume or discard the draft.</p>
             <p>Saving to the library, discarding the scan or switching recovery off removes the draft. Drafts are excluded from Android and portable backups, automatic filing and sharing. A PDF you choose to share after resuming is a separate copy. Its recipient can keep it after you remove the draft.</p>
           </section>
           <section aria-labelledby="temporary-heading">
             <h2 id="temporary-heading">Temporary files, retention, and deletion</h2>
-            <p>By default, unsaved pages and OCR results last for the current session. Optional recovery in 1.9.2 works as described above. PDF import can use temporary app-private source and rendered page files. A temporary searchable PDF or share copy may be held in app cache while it is needed for a requested operation.</p>
+            <p>By default, unsaved pages and OCR results last for the current session. Optional recovery in 1.10.0 works as described above. PDF import can use temporary app-private source and rendered page files. A temporary searchable PDF or share copy may be held in app cache while it is needed for a requested operation.</p>
             <ul>
               <li>When you explicitly choose Save to RME, the app stores page copies, source assets where required for portability, thumbnails, title, timestamps, page order, editing state, folder assignment and OCR indexing status in its private on-device library. Recognized text and saved corrections are also stored locally.</li>
               <li>From version 1.8.0, deleting a saved document moves it to the Recycle bin and removes it from active library search. Documents and their associated data stay in the app-private bin until you restore them, permanently delete them, empty the bin, or remove the app’s data. New portable backups exclude items in the bin. Permanent deletion does not remove imported originals, exported copies or existing backups. RME retains local document IDs after permanent deletion to prevent a known deleted document from being recreated silently during restore. Those markers contain no names, text or images. Deleting a folder leaves its documents in the library.</li>
@@ -227,7 +227,7 @@
           </section>
           <section aria-labelledby="filing-heading">
             <h2 id="filing-heading">Automatic filing and copies outside the app</h2>
-            <p>In 1.9.2 on Android 10 or later, choose a dedicated Downloads subfolder under <strong>More → Automatic filing</strong>. Choosing a folder alone does not start filing. You must confirm <strong>Turn on phone copies</strong>, even for a folder selected before this confirmation was introduced.</p>
+            <p>In 1.10.0 on Android 10 or later, choose a dedicated Downloads subfolder under <strong>More → Automatic filing</strong>. Choosing a folder alone does not start filing. You must confirm <strong>Turn on phone copies</strong>, even for a folder selected before this confirmation was introduced.</p>
             <p>Each time you save a new scan made entirely with the camera to the library, Scanner also writes a named PDF there. Imports, edits to saved documents and recovery checkpoints are excluded. <strong>These PDFs are outside the app lock.</strong> Other apps with folder access may immediately read their names and contents, sync or forward them. Choose a new, empty folder for local use only.</p>
             <p>Filing continues before pairing and while computer delivery is paused. <strong>Stop creating phone copies</strong> stops future copies and status checks. Delete existing copies manually. Deleting a library entry, clearing app data or uninstalling Scanner leaves external copies, backups and exports in place.</p>
           </section>

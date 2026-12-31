@@ -93,3 +93,29 @@ test('each Scanner page links the local AlternativeTo badge once before the demo
     assert.ok(page.split('id="demo"')[0].includes('src="/' + badge + '"'), locale);
   }
 });
+
+test('scanner comparisons remain readable without scripts and preserve the scoring limits', () => {
+  const product = read('rme-pdf-scanner/index.html');
+  assert.equal((product.match(/class="example /g) || []).length, 8);
+  assert.equal((product.match(/type="range"/g) || []).length, 8);
+  for (const match of product.matchAll(/(?:src|href)="\/(assets\/products\/scanner-110\/[^"]+)"/g)) {
+    assert.ok(existsSync(new URL(match[1], root)), match[1]);
+  }
+  const titles = new Set();
+  for (const name of ['performance', 'alternatives', 'vs-adobe-scan', 'vs-camscanner']) {
+    const route = '/rme-pdf-scanner/' + name + '/';
+    const page = read(route.slice(1) + 'index.html');
+    titles.add(page.match(/<title>(.+?)<\/title>/)[1]);
+    assert.ok(product.includes('href="' + route + '"'));
+    assert.ok(sitemap.includes('<loc>https://synapseworks.org' + route + '</loc>'));
+    assert.ok(page.includes('rel="canonical" href="https://synapseworks.org' + route + '"'));
+    const schema = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    assert.equal(schema.itemListElement.at(-1).item, 'https://synapseworks.org' + route);
+    if (name.startsWith('vs-')) {
+      assert.match(page, /326\/440/);
+      assert.match(page, /external OCR reader/);
+      assert.match(page, /thumbnail/);
+    }
+  }
+  assert.equal(titles.size, 4);
+});

@@ -6,7 +6,7 @@ The [RME: Private PDF Scanner Privacy Policy](https://synapseworks.org/rme-pdf-s
 
 Scans, imported pages, OCR, and searchable-PDF content are processed on the device. When you choose **Save to RME**, pages, thumbnails, metadata, and OCR text you have generated can remain in an app-private local library. RME has no document backend, proprietary cloud storage or sync, account system, advertising, or RME-operated tracking or analytics service. It does not send library content to an RME server.
 
-In 1.9.2, optional draft recovery keeps one unfinished scan in private storage on this device. It is off by default. Saving to the library, discarding the draft or turning recovery off removes the draft. Drafts are excluded from backups and automatic filing.
+In 1.10.0, optional draft recovery keeps one unfinished scan in private storage on this device. It is off by default. Saving to the library, discarding the draft or turning recovery off removes the draft. Drafts are excluded from backups and automatic filing.
 
 Optional automatic filing writes additional PDFs of new camera scans to a Downloads folder outside app lock. Apps with access to that folder can read them. Computer delivery needs separate approval in RME Sync. Pausing delivery leaves phone copies enabled. Stop phone copies separately in Scanner and delete any existing files manually.
 

@@ -92,7 +92,7 @@ def localized_home(locale, locales, copy, human_description, donate_label, sync_
         destination = locale.path + destination[1:]
         actions = ""
         if destination == locale.path + scanner.PRODUCT:
-            name = f"{name} {scanner.VERSION}"
+            name = f"{name} · GitHub {scanner.VERSION}"
             actions = (f'<div class="scanner-actions">{scanner.install_action(copy)} '
                        f'<a href="{destination}#demo">{copy.walkthrough}</a></div>')
         cards.append(f'''          <article class="product-card">
@@ -203,7 +203,7 @@ def primary_files(locales):
     for locale in locales:
         for slug in ("", scanner.PRODUCT, POLICY, "products/"):
             loc = f"<loc>{ORIGIN}{locale.path}{slug}</loc>"
-            xml = xml.replace(loc + "</url>", loc + "<lastmod>2026-12-29</lastmod></url>")
+            xml = xml.replace(loc + "</url>", loc + "<lastmod>2026-12-31</lastmod></url>")
     yield sitemap, xml
     product_links = alternate_links(locales, scanner.PRODUCT)
     sync_links = alternate_links(locales, sync.PRODUCT)
@@ -283,7 +283,7 @@ def localized_policies(locales, english):
         body = f"""<article class="scanner-guide" style="overflow-wrap:anywhere">
       <a href="{loc.path}rme-pdf-scanner/">RME: Private PDF Scanner</a>
       <h1>{escape(loc.privacy)}</h1>
-      <p><bdi>SynapseWorks · Android · {scanner.VERSION} · 2026-12-29</bdi></p>
+      <p><bdi>SynapseWorks · Android · {scanner.VERSION} · 2026-12-30</bdi></p>
       {paragraphs}
       <p><a href="mailto:privacy@synapseworks.org">privacy@synapseworks.org</a></p>
       <p>{escape(loc.english_notice)}</p>
